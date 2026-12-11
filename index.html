@@ -1,278 +1,346 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>বাগিচা সবুজ সংঘ · ডিজিটাল ক্লাব পোর্টাল</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>বাগিচা সবুজ সংঘ — ডিজিটাল ক্লাব পোর্টাল</title>
 <style>
 :root{
-  --bg:#f4f7f5;--card:#ffffff;--ink:#13261d;--muted:#536b5f;
-  --green:#186a43;--green-2:#25965f;--green-soft:#e9f7ef;--blue-soft:#e8f2ff;
-  --line:#d9e8df;--danger:#b8332a;--warn:#b86b00;--radius:16px;
+  --bg:#f3f8f5; --card:#ffffff; --ink:#13261d; --muted:#536b5f;
+  --green:#186a43; --green2:#25965f; --soft:#e7f4ed; --line:#d7e7de;
+  --danger:#b93829; --warn:#b45309; --radius:16px;
+  --shadow:0 10px 28px rgba(16,44,30,.08);
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:"Noto Sans Bengali","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+body{
+  margin:0; font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.55;
+}
 a{color:var(--green)}
-button,.button-link{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-weight:700;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:.15s}
-button:hover,.button-link:hover{background:var(--green-2)}
-button:disabled{opacity:.55;cursor:not-allowed}
-button.secondary,.button-link.secondary{background:var(--green-soft);color:var(--green)}
-button.warn{background:#fff4e2;color:var(--warn)}
+button,.button-link{
+  font:inherit; cursor:pointer; border:0; border-radius:10px;
+  padding:10px 16px; font-weight:700; text-decoration:none;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  background:var(--green); color:#fff; transition:.15s;
+}
+button:hover,.button-link:hover{background:var(--green2)}
+button.secondary,.button-link.secondary{background:var(--soft);color:var(--green);border:1px solid var(--line)}
+button.secondary:hover,.button-link.secondary:hover{background:#d9eee2}
+button.warn{background:var(--warn);color:#fff}
 button.danger{background:var(--danger);color:#fff}
+button:disabled{opacity:.55;cursor:not-allowed}
 
-.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.topbar-inner{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;cursor:pointer}
-.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--green),var(--green-2));display:grid;place-items:center;color:#fff;font-size:22px;font-weight:800;flex:0 0 auto;overflow:hidden}
+/* TOPBAR & HEADER */
+.topbar{
+  background:#0f3b26; color:#dff3e8; font-size:12.5px;
+  padding:6px 18px; display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:8px;
+}
+.social-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.social-link{
+  background:rgba(255,255,255,.12); color:#fff; text-decoration:none;
+  padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700;
+}
+.social-link:hover{background:rgba(255,255,255,.24)}
+
+header{
+  position:sticky; top:0; z-index:40;
+  background:rgba(255,255,255,.95); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line); padding:10px 18px;
+  display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+}
+.brand{display:flex; align-items:center; gap:12px; cursor:pointer}
+.logo{
+  width:46px; height:46px; border-radius:13px; background:var(--soft);
+  border:1px solid var(--line); display:grid; place-items:center;
+  font-size:22px; overflow:hidden; flex-shrink:0;
+}
 .logo img{width:100%;height:100%;object-fit:cover}
-.brand-name{display:block;font-size:17px;font-weight:800}
-.brand-sub{display:block;font-size:12px;color:var(--muted)}
-.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.nav button,.nav .button-link{padding:8px 13px;font-size:13.5px}
-.lang-btn{background:#fff !important;color:var(--green) !important;border:1.5px solid var(--green) !important}
-.sync-pill{font-size:11.5px;padding:4px 9px;border-radius:999px;background:#eef5f0;color:var(--green);font-weight:700}
+.brand-title{font-weight:900;font-size:17px;color:var(--ink)}
+.brand-sub{font-size:12px;color:var(--muted)}
+.brand-meta{font-size:11.5px;color:var(--green);font-weight:800}
 
-.container{max-width:1180px;margin:0 auto;padding:24px 18px 64px}
-.view{display:none}.view.active{display:block}
-.hero{background:linear-gradient(125deg,#ffffff 0%,var(--green-soft) 52%,var(--blue-soft) 100%);border:1px solid var(--line);border-radius:22px;padding:32px 28px;display:grid;grid-template-columns:1.4fr .9fr;gap:24px;align-items:center}
-.pill{display:inline-block;background:var(--green-soft);color:var(--green);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800}
-h1{margin:10px 0;font-size:clamp(26px,4vw,38px);line-height:1.2}
-h2{margin:0 0 14px;font-size:21px}
-h3{margin:0 0 8px;font-size:17px}
-.hero p{color:var(--muted);margin:0 0 18px}
-.hero-meta-strip{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.meta-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:800;color:var(--ink)}
+nav{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+nav button{padding:8px 13px;font-size:13px}
 
-.status-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
-.status-result{margin-top:12px;padding:12px;border-radius:12px;background:#f4f9f6;font-size:13.5px;font-weight:600;border:1px dashed var(--line)}
+/* LAYOUT */
+main{max-width:1180px; margin:0 auto; padding:20px 16px 48px}
+.view{display:none}
+.view.active{display:block}
+section{margin-top:26px}
+h2{margin:0 0 14px;font-size:20px;color:var(--ink)}
+h3{margin:0 0 8px;font-size:16.5px}
+h4{margin:0 0 8px;font-size:14.5px}
 
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:22px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:center}
-.stat .num{font-size:28px;font-weight:800;color:var(--green)}
-.stat .label{font-size:13px;color:var(--muted)}
+.badge{
+  display:inline-block; background:var(--soft); color:var(--green);
+  border:1px solid #cce3d6; padding:3px 10px; border-radius:999px;
+  font-size:11.5px; font-weight:800;
+}
+.blood-badge{
+  display:inline-block; background:#fff1f2; color:#be123c;
+  border:1px solid #fecdd3; padding:3px 9px; border-radius:999px;
+  font-size:11.5px; font-weight:800;
+}
+.meta-chip{
+  display:inline-flex; align-items:center; gap:5px;
+  background:#f2faf5; border:1px solid #cde3d7; color:var(--green);
+  padding:5px 11px; border-radius:999px; font-size:12px; font-weight:800;
+}
 
-section.block{margin-top:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:16px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;transition:.15s;position:relative}
-.tile:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(19,38,29,.06)}
-.tile p{color:var(--muted);margin:6px 0 0;font-size:14px}
-.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--green-soft);color:var(--green)}
-.blood-badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:#ffe9e8;color:#b8332a}
+.notice-banner{
+  background:#fffbeb; border:1px solid #fde68a; color:#78350f;
+  padding:10px 16px; border-radius:12px; margin-bottom:16px; font-size:13.5px;
+}
 
-.tribute-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.tribute-card{background:linear-gradient(160deg,#ffffff 0%,#f6fbf8 100%);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
-.tribute-top{display:flex;align-items:center;gap:12px}
-.tribute-portrait{width:64px;height:64px;border-radius:16px;object-fit:cover;border:2px solid var(--green-soft);flex:0 0 auto;background:#eef6f1}
-.tribute-quote{margin:0;padding:12px 14px;border-left:4px solid var(--green);background:#fff;border-radius:0 12px 12px 0;font-size:14px;font-weight:600;color:var(--ink)}
+.hero{
+  background:linear-gradient(135deg,#ffffff 0%,#e8f6ee 65%,#dff0ff 100%);
+  border:1px solid var(--line); border-radius:22px; padding:26px;
+  box-shadow:var(--shadow); display:grid; grid-template-columns:1.35fr .9fr; gap:20px; align-items:center;
+}
+.hero h1{margin:8px 0 10px;font-size:clamp(24px,3.6vw,36px);line-height:1.2}
+.hero p{margin:0 0 16px;color:var(--muted)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero-side{
+  background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px;
+  display:grid; gap:10px;
+}
 
-.directory-toolbar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;grid-template-columns:2fr 1fr auto;gap:10px;margin-bottom:16px;align-items:end}
-.member-post-card .mp-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.member-post-card .mp-avatar{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--green-soft);flex:0 0 auto}
-.photo-card img{width:100%;height:190px;object-fit:cover;border-radius:12px;display:block}
-.video-card video{width:100%;height:190px;object-fit:cover;border-radius:12px;display:block;background:#000}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:12px; margin-top:18px}
+.stat{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; text-align:center}
+.stat .num{font-size:24px;font-weight:900;color:var(--green)}
+.stat .label{font-size:12.5px;color:var(--muted);font-weight:700}
 
-.digital-loc-card{background:linear-gradient(135deg,#0f291e 0%,#186a43 60%,#1d4ed8 100%);color:#fff;border-radius:18px;padding:18px;box-shadow:0 10px 24px rgba(15,41,30,.14)}
-.digital-loc-card p{color:rgba(255,255,255,.92) !important;margin:8px 0 12px}
-.digital-loc-card .meta-chip{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.28)}
-.social-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.social-link{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#fff;color:var(--green);font-size:12.5px;font-weight:800;text-decoration:none;border:1px solid var(--line)}
-.social-link:hover{background:var(--green-soft)}
+.panel{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+.form-panel{max-width:760px}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px}
+.tile{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:15px; box-shadow:0 4px 14px rgba(16,44,30,.04)}
+.tile p{color:var(--muted);font-size:13.5px}
 
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-.field{margin-bottom:14px}
-.field label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
-.field input,.field textarea,.field select{width:100%;padding:11px 13px;border:1px solid #c8ddd0;border-radius:10px;font:inherit;background:#fff}
+.tribute-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}
+.tribute-top{display:flex;gap:12px;align-items:center}
+.tribute-portrait{width:56px;height:56px;border-radius:14px;object-fit:cover;border:1px solid var(--line)}
+.tribute-quote{margin:10px 0 0;font-style:italic;color:#234233;font-size:13.5px}
+
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filter-bar input,.filter-bar select{padding:9px 12px;border:1px solid #c8ddd1;border-radius:10px;font:inherit;background:#fff}
+
+.mp-head{display:flex;gap:12px;align-items:center}
+.mp-avatar{width:54px;height:54px;border-radius:12px;object-fit:cover;border:1px solid var(--line)}
+
+.photo-card img{width:100%;height:175px;object-fit:cover;border-radius:10px}
+.video-card video{width:100%;height:185px;border-radius:10px;background:#000}
+
+.two-col{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.digital-loc-card{
+  background:linear-gradient(145deg,#f4fbf7 0%,#eef7ff 100%);
+  border:1px solid #cce3d6; border-radius:16px; padding:16px;
+}
+.map-box{margin-top:12px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.map-box iframe{width:100%;height:240px;border:0;display:block}
+
+/* FORMS */
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field label{font-size:13px;font-weight:700;color:#213b2e}
+.field input,.field select,.field textarea{
+  width:100%; padding:10px 12px; border:1px solid #c6dcd0; border-radius:10px;
+  font:inherit; background:#fff; color:var(--ink);
+}
 .field textarea{min-height:95px;resize:vertical}
-.pass-wrap{position:relative;display:flex;align-items:center}
-.pass-wrap input{padding-right:68px}
-.pass-toggle-btn{position:absolute;right:6px;padding:6px 10px;font-size:12px;border-radius:8px;background:var(--green-soft);color:var(--green)}
-.captcha-row{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center}
-.captcha-badge{background:var(--green-soft);color:var(--green);border:1px solid #b8dec8;border-radius:10px;padding:10px;text-align:center;font-weight:900;font-size:15px}
+.pass-wrap{display:flex;gap:8px;align-items:center}
+.pass-wrap input{flex:1}
+.pass-toggle{padding:9px 12px;font-size:12px}
 
-.auth-box{max-width:560px;margin:20px auto;background:#ffffff;border:1px solid var(--line);border-radius:20px;padding:28px}
-.auth-box.wide{max-width:780px}
-.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.auth-links{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:13.5px;flex-wrap:wrap}
+.pledge-box{
+  background:#f4fbf7; border:1px solid #c7e2d3; border-radius:12px;
+  padding:14px; margin:14px 0;
+}
+.pledge-check{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:13.5px;font-weight:700;cursor:pointer}
+.pledge-check input{width:auto;margin-top:3px}
 
-.pledge-box{background:#f7fbf8;border:1px solid #c9dfd2;border-radius:14px;padding:14px;margin:14px 0}
-.pledge-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.pledge-check{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;font-weight:700;cursor:pointer}
-.pledge-check input{width:18px;height:18px;margin-top:2px;flex:0 0 auto}
+.compress-box{display:none;margin-top:8px;padding:10px;border:1px dashed #9fc9b2;border-radius:10px;background:#f8fcf9;font-size:12.5px}
+.compress-box img{max-width:130px;max-height:110px;border-radius:8px;margin-top:6px;display:block}
+.hint{font-size:12px;color:var(--muted)}
 
-.compress-box{margin-top:8px;padding:10px 12px;border-radius:12px;background:#f4faf6;border:1px dashed #9ecbb2;font-size:12.5px;display:none}
-.compress-box img{max-width:140px;max-height:110px;border-radius:8px;margin-top:8px;display:block}
-
-.clause-box-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
-.clause-box-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+/* CONSTITUTION GRID */
+.clause-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:14px;margin-top:14px}
+.clause-box-card{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+}
 .clause-box-card.clickable{cursor:pointer}
-.clause-box-card.clickable:hover{border-color:var(--green);box-shadow:0 8px 20px rgba(24,106,67,.08)}
-.clause-box-card.editable-card{border:2px solid var(--green);background:#fbfdfb}
-.clause-preview{font-size:13.5px;color:var(--muted);margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.editor-banner{background:#eef7f1;border:1px solid #bde0cb;border-radius:14px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.clause-box-card.clickable:hover{border-color:var(--green2);box-shadow:var(--shadow)}
+.clause-box-card.editable-card{border-color:#86efac;background:#fafffc}
+.clause-preview{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0 0}
+.role-banner{background:#f0f9f4;border:1px solid #bfe0ce;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:13.5px}
 
-.admin-layout{display:grid;grid-template-columns:255px 1fr;gap:20px;align-items:start}
-.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:5px}
-.side button{justify-content:flex-start;background:transparent;color:var(--ink);font-size:13.5px;padding:9px 12px;text-align:left}
-.side button.active{background:var(--green-soft);color:var(--green)}
+/* ADMIN LAYOUT */
+.admin-layout{display:grid;grid-template-columns:245px 1fr;gap:18px;align-items:start}
+.side{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;display:grid;gap:5px;position:sticky;top:76px}
+.side button{justify-content:flex-start;background:transparent;color:var(--ink);padding:9px 12px;font-size:13px;border-radius:9px}
+.side button:hover{background:var(--soft);color:var(--green)}
+.side button.active{background:var(--green);color:#fff}
 .side button.danger-nav{color:var(--danger)}
-.admin-tab{display:none}.admin-tab.active{display:block}
-.form-panel{max-width:740px}
-.item-list{display:grid;gap:12px;margin-top:14px}
-.item{display:flex;gap:14px;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;flex-wrap:wrap}
-.item p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
-.item-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.thumb{width:76px;height:58px;object-fit:cover;border-radius:10px;flex:0 0 auto}
-.item video{width:130px;height:78px;object-fit:cover;border-radius:10px;background:#000;flex:0 0 auto}
-.empty{text-align:center;padding:28px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
-.notice-banner{background:#fff8e6;border:1px solid #f0d58c;color:#6b4e00;padding:12px 16px;border-radius:14px;margin-bottom:18px;font-size:14px;display:none}
-.assign-box{background:#f7fbf8;border:1px solid #cde2d6;border-radius:14px;padding:16px;margin-top:12px}
-.checklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;max-height:240px;overflow:auto;padding:10px;background:#fff;border:1px solid #cde2d6;border-radius:12px}
-.check-item{display:flex;align-items:center;gap:8px;font-size:13px;padding:5px 6px;border-radius:8px;background:#f9fcfa;cursor:pointer}
-.check-item input{width:16px;height:16px;flex:0 0 auto}
+.admin-tab{display:none}
+.admin-tab.active{display:block}
 
-.backup-box{background:#f5fbf7;border:1px solid #c3dfd0;border-radius:14px;padding:16px;margin-top:12px}
-.backup-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
-.backup-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-.backup-stat b{display:block;font-size:17px;color:var(--green)}
-.backup-stat span{font-size:12px;color:var(--muted)}
+.item-list{display:grid;gap:10px;margin-top:14px}
+.item{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.item p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.item-actions{display:flex;gap:6px;flex-wrap:wrap}
+.item-actions button{padding:7px 11px;font-size:12px}
+.thumb{width:54px;height:54px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+.item video{width:130px;height:80px;border-radius:8px;background:#000}
 
-.chart-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:center}
+.checklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;max-height:220px;overflow:auto;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fafdfb}
+.check-item{display:flex;gap:7px;align-items:center;font-size:12.5px;cursor:pointer}
+.check-item input{width:auto}
+
+.backup-box{background:#f5fbf7;border:1px solid #c9e3d4;border-radius:12px;padding:14px}
+.backup-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px}
+.backup-stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center}
+.backup-stat b{display:block;font-size:16px;color:var(--green)}
+.backup-stat span{font-size:11.5px;color:var(--muted)}
+
+.chart-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:center}
 .chart-svg{width:100%;height:auto;display:block}
-.legend-list{display:grid;gap:8px}
-.legend-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:6px 10px;border-radius:10px;background:#f7fbf8;border:1px solid var(--line)}
-.legend-dot{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:7px}
+.legend-list{display:grid;gap:7px}
+.legend-row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:5px 8px;background:#f8fbf9;border-radius:8px;border:1px solid #e3efe8}
+.legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
 
-/* ID CARD PAIR (FRONT + BACK) & APPROVAL LETTER */
-.id-card-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;margin-top:12px}
-.member-id-card{border:2px solid var(--green);border-radius:16px;padding:14px 16px;background:linear-gradient(135deg,#ffffff 0%,#e9f7ef 65%,#dff0ff 100%);display:flex;flex-direction:column;justify-content:space-between;min-height:212px}
-.member-id-card.id-card-back{background:linear-gradient(135deg,#f8fcf9 0%,#eef7f1 100%);border-style:solid}
-.id-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid #cce3d6;padding-bottom:8px}
-.id-card-club{font-size:14px;font-weight:900;color:var(--green)}
+.clear-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin-top:12px}
+.clear-card{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;background:#fafdfb}
+.danger-zone{margin-top:16px;padding:14px;border:1px solid #f2c5b8;background:#fff7f5;border-radius:12px}
+
+/* ID CARD (FRONT & BACK) & APPROVAL LETTER */
+.id-card-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:10px}
+.member-id-card{
+  background:linear-gradient(135deg,#ffffff 0%,#e9f7ef 65%,#dff0ff 100%);
+  border:2px solid var(--green);border-radius:16px;padding:14px;box-shadow:var(--shadow);
+  min-height:215px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.id-card-back{background:linear-gradient(135deg,#f8fcfa 0%,#eaf4ef 100%)}
+.id-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;border-bottom:1px solid #cce3d6;padding-bottom:8px}
+.id-card-club{font-weight:900;font-size:14px;color:var(--green)}
 .id-card-sub{font-size:11px;color:var(--muted)}
-.id-card-body{display:flex;gap:12px;align-items:center;margin-top:10px}
-.id-card-photo{width:68px;height:82px;border-radius:10px;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.12);flex:0 0 auto}
+.id-card-body{display:flex;gap:12px;align-items:center;margin:10px 0}
+.id-card-photo{width:70px;height:82px;border-radius:10px;object-fit:cover;border:2px solid var(--green);background:#fff;flex-shrink:0}
 .id-card-meta{font-size:12px;line-height:1.45;flex:1}
-.id-qr-box{width:62px;height:62px;border:1px solid #cde3d6;border-radius:8px;background:#fff;padding:3px;flex:0 0 auto;display:grid;place-items:center}
-.id-qr-box img{width:100%;height:100%;object-fit:contain;display:block}
-.id-card-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);border-top:1px dashed #b9d7c6;padding-top:6px;margin-top:10px}
+.id-qr-box{width:64px;height:64px;background:#fff;border:1px solid #b9d8c6;border-radius:8px;padding:3px;display:grid;place-items:center;flex-shrink:0}
+.id-qr-box img{width:100%;height:100%;object-fit:contain}
+.id-card-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);border-top:1px dashed #b9d8c6;padding-top:6px}
 
-.club-pad{background:#fff;border:2px solid #1f5c3d;border-radius:16px;padding:24px;margin-top:14px}
-.pad-header{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:2px solid var(--green);padding-bottom:14px;flex-wrap:wrap}
-.pad-title{margin:0;font-size:22px;color:var(--green)}
-.pad-meta-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+.club-pad{background:#fff;border:2px solid var(--green);border-radius:16px;padding:22px;margin-top:14px;box-shadow:var(--shadow)}
+.pad-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--green);padding-bottom:12px}
+.pad-title{margin:0;color:var(--green);font-size:21px}
+.pad-meta-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
 .pad-meta-table td{padding:7px 10px;border:1px solid var(--line)}
-.pad-meta-table td:first-child{width:34%;font-weight:700;background:#f6fbf8}
-.pad-footer{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:26px;flex-wrap:wrap}
+.pad-meta-table td:first-child{font-weight:700;width:32%;background:#f6fbf8}
+.pad-footer{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:22px;padding-top:12px;flex-wrap:wrap}
 .seal-box{width:96px;height:96px;border:2px dashed var(--green);border-radius:50%;display:grid;place-items:center;text-align:center;font-size:11px;font-weight:800;color:var(--green);padding:8px;overflow:hidden}
 .seal-box img{width:100%;height:100%;object-fit:contain;border-radius:50%}
-.sig-box{text-align:center;min-width:190px}
-.sig-line{border-top:1.5px solid var(--ink);padding-top:5px;font-weight:700;font-size:13.5px}
+.sig-box{text-align:center;min-width:180px}
+.sig-line{border-top:1px solid var(--ink);padding-top:4px;font-weight:700;font-size:13px}
 
-.clear-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}
-.clear-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fcfdfb;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-.danger-zone{margin-top:22px;padding-top:18px;border-top:2px solid #f2c6c2}
+/* MODAL & FOOTER */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;place-items:center;padding:16px}
+.modal-backdrop.open{display:grid}
+.modal-box{background:#fff;border-radius:16px;max-width:680px;width:100%;max-height:86vh;overflow:auto;padding:20px;box-shadow:var(--shadow)}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);background:#fff}
+.empty{padding:18px;text-align:center;color:var(--muted);background:#fafdfb;border:1px dashed var(--line);border-radius:12px}
 
-.modal-backdrop{position:fixed;inset:0;background:rgba(15,28,22,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:60}
-.modal-backdrop.open{display:flex}
-.modal-box{background:#fff;border-radius:18px;max-width:760px;width:100%;max-height:86vh;overflow:auto;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-.custom-iframe{width:100%;min-height:460px;border:1px solid var(--line);border-radius:14px;background:#fff}
-
-footer{text-align:center;padding:26px 18px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);background:#fff}
-
-@media(max-width:860px){
-  .hero,.two-col,.admin-layout,.form-grid-2,.directory-toolbar,.chart-grid{grid-template-columns:1fr}
-}
+/* PRINT SEPARATE MODES */
 @media print{
-  body.print-mode-idcard .topbar,
-  body.print-mode-idcard footer,
-  body.print-mode-idcard .no-print,
+  .no-print,header,.topbar,.notice-banner,footer{display:none!important}
+  body{background:#fff;padding:0;margin:0}
+  main{max-width:100%;padding:0;margin:0}
   body.print-mode-idcard #approvalLetterArea,
-  body.print-mode-idcard #memberApprovalLetterWrap,
-  body.print-mode-idcard .member-id-card.id-card-back{display:none !important}
-  body.print-mode-idcard .member-id-card{
-    width:85.6mm !important;height:54mm !important;min-height:54mm !important;
-    max-width:85.6mm !important;padding:3mm !important;border-radius:3mm !important;
-    page-break-inside:avoid;break-inside:avoid;
-  }
-
-  body.print-mode-letter .topbar,
-  body.print-mode-letter footer,
-  body.print-mode-letter .no-print,
+  body.print-mode-idcard #memberApprovalLetterWrap{display:none!important}
   body.print-mode-letter #idCardPreviewArea,
-  body.print-mode-letter #memberIdCardWrap{display:none !important}
-  body.print-mode-letter .club-pad{page-break-before:always;break-before:page;box-shadow:none}
+  body.print-mode-letter #memberIdCardWrap{display:none!important}
+}
+
+@media (max-width:860px){
+  .hero,.two-col,.admin-layout,.chart-grid{grid-template-columns:1fr}
+  .side{position:static}
 }
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand" onclick="showView('home')">
-      <div class="logo" id="headerLogo">🌿</div>
-      <div>
-        <span class="brand-name" id="headerClubName">বাগিচা সবুজ সংঘ</span>
-        <span class="brand-sub"><span id="headerClubSub">ডিজিটাল ক্লাব পোর্টাল</span> · <span id="headerEstReg">Est. 1993 · Reg: S/IL/45444</span></span>
-      </div>
-    </div>
-    <nav class="nav">
-      <button type="button" class="lang-btn" id="langSwitchBtn" onclick="toggleLanguage()">🌐 Convert to English</button>
-      <button type="button" class="secondary" id="navHomeBtn" onclick="showView('home')">হোম</button>
-      <button type="button" class="secondary" id="postLoginHomeBtn" style="display:none" onclick="showView('home')">🏠 Home Preview</button>
-      <button type="button" class="secondary" id="postLoginBackBtn" style="display:none" onclick="backToLoggedInDashboard()">↩️ Back to Dashboard</button>
-      <button type="button" class="secondary" id="navConstBtn" onclick="showView('constitutionView')">📜 সংবিধান (২২ ধারা)</button>
-      <button type="button" id="authBtn" onclick="showView('login')">লগইন</button>
-      <button type="button" class="secondary" id="logoutBtn" style="display:none" onclick="logout()">লগআউট</button>
-      <span class="sync-pill" id="syncStatus">· Ready</span>
-    </nav>
+<div class="topbar">
+  <div>
+    <span id="headerEstReg">Est. 1993 · Reg: S/IL/45444</span>
+    <span id="syncStatus" style="margin-left:10px">· Ready</span>
   </div>
+  <div id="publicSocialLinks" class="social-row"></div>
+</div>
+
+<header>
+  <div class="brand" onclick="showView('home')">
+    <div class="logo" id="headerLogo">🌿</div>
+    <div>
+      <div class="brand-title" id="headerClubName">বাগিচা সবুজ সংঘ</div>
+      <div class="brand-sub" id="headerClubSub">ডিজিটাল ক্লাব পোর্টাল</div>
+    </div>
+  </div>
+  <nav>
+    <button type="button" class="secondary" id="postLoginHomeBtn" style="display:none" onclick="showView('home')">🏠 Home Preview</button>
+    <button type="button" class="secondary" id="postLoginBackBtn" style="display:none" onclick="backToLoggedInDashboard()">↩️ Dashboard</button>
+    <button type="button" class="secondary" id="navHomeBtn" onclick="showView('home')">হোম</button>
+    <button type="button" class="secondary" id="navConstBtn" onclick="showView('constitutionView')">📜 সংবিধান (২২ ধারা)</button>
+    <button type="button" class="secondary" id="langSwitchBtn" onclick="toggleLanguage()">🌐 Convert to English</button>
+    <button type="button" id="authBtn" onclick="showView('login')">লগইন</button>
+    <button type="button" class="secondary" id="logoutBtn" style="display:none" onclick="logout()">Logout</button>
+  </nav>
 </header>
 
-<main class="container">
-  <!-- SITE PAUSED VIEW WHEN PUBLISH OFF -->
+<main>
+  <div id="noticeNotification" class="notice-banner" style="display:none"></div>
+
+  <!-- SITE PAUSED VIEW -->
   <section id="sitePausedView" class="view">
-    <div class="panel" style="text-align:center;max-width:620px;margin:30px auto">
-      <span class="pill">MAINTENANCE / PUBLISH PAUSED</span>
-      <h2 style="margin-top:12px">পোর্টালটি সাময়িকভাবে প্রকাশিত নেই</h2>
-      <p style="color:var(--muted)">Admin প্যানেল থেকে Site Publish পুনরায় চালু না করা পর্যন্ত পাবলিক ভিউ সাময়িকভাবে বন্ধ রয়েছে।</p>
+    <div class="panel" style="max-width:620px;margin:28px auto;text-align:center">
+      <span class="badge">SITE MAINTENANCE / PAUSED</span>
+      <h2 style="margin-top:10px">পোর্টালটি সাময়িকভাবে প্রকাশ বন্ধ রাখা হয়েছে</h2>
+      <p style="color:var(--muted)">অ্যাডমিন প্যানেল থেকে Site Publish ON করলে দর্শনার্থীরা পুনরায় পোর্টাল দেখতে পারবেন।</p>
       <button type="button" onclick="showView('login')">🔐 Admin Login</button>
     </div>
   </section>
 
   <!-- HOME VIEW -->
   <section id="home" class="view active">
-    <div id="noticeNotification" class="notice-banner"></div>
-
     <div class="hero">
       <div>
-        <span class="pill" id="heroPill">ঐক্য • সংস্কৃতি • জনসেবা</span>
+        <span class="badge" id="heroPill">ঐক্য • সংস্কৃতি • জনসেবা</span>
         <h1 id="heroTitle">বাগিচা সবুজ সংঘ<br><span style="color:var(--green)">ডিজিটাল ক্লাব পোর্টাল</span></h1>
-        <div class="hero-meta-strip">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
           <span class="meta-chip" id="heroEstChip">🏛️ Est: 1993</span>
           <span class="meta-chip" id="heroRegChip">📄 Reg: S/IL/45444</span>
         </div>
         <p id="heroDesc">ক্লাবের বিজ্ঞপ্তি, অনুষ্ঠান, ছবি, ভিডিও, সদস্য তালিকা, ২২ ধারার সংবিধান ও মনীষীদের বাণী—সবকিছু একটি আধুনিক ডিজিটাল প্ল্যাটফর্মে।</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <div class="hero-actions">
           <button type="button" id="heroLoginBtn" onclick="showView('login')">সদস্য লগইন</button>
           <button type="button" class="secondary" id="heroRegBtn" onclick="showView('register')">Member Registration</button>
           <button type="button" class="secondary" id="heroConstBtn" onclick="showView('constitutionView')">📜 সংবিধান দেখুন</button>
         </div>
       </div>
-
-      <div class="status-box">
-        <h3 id="statusHeading">🪪 Registration Status / নিবন্ধন স্ট্যাটাস</h3>
-        <p style="font-size:13px;color:var(--muted);margin:0 0 12px" id="statusHintText">নাম, Member ID, Mobile Number অথবা Email দিয়ে একক সার্চ বক্সে খুঁজুন এবং ফলাফল থেকে সরাসরি লগইন করুন।</p>
+      <div class="hero-side">
+        <h3 id="statusHeading" style="margin:0">🪪 Registration Status / নিবন্ধন স্ট্যাটাস</h3>
+        <p id="statusHintText" style="margin:0;font-size:13px;color:var(--muted)">নাম, Member ID, Mobile Number অথবা Email দিয়ে একক সার্চ বক্সে খুঁজুন এবং ফলাফল থেকে সরাসরি লগইন করুন।</p>
         <form onsubmit="checkRegistrationStatus(event)">
-          <div class="field" style="margin-bottom:10px">
+          <div class="field" style="margin-bottom:8px">
             <label id="statusSearchLbl">Search Registration Status (Mobile / Email / Name / ID)</label>
-            <input id="statusSearchInput" required placeholder="যেমন: 9876543210 / name@mail.com / BSS-2026-1234">
+            <input id="statusSearchInput" required placeholder="যেমন: 7384750239 বা BSS-2026-1001">
           </div>
-          <button type="submit" style="width:100%" id="checkStatusBtn">🔍 Search Status</button>
+          <button type="submit" id="checkStatusBtn" style="width:100%">🔍 Search Status</button>
         </form>
-        <div id="statusResult" class="status-result">আপনার Registration স্ট্যাটাস এখানে দেখা যাবে।</div>
-        <div id="statusLoginActionWrap" style="display:none;margin-top:10px">
-          <button type="button" style="width:100%" onclick="openLoginFromStatusResult()">🔐 Login Now</button>
+        <div id="statusResult" style="font-size:13px;font-weight:700;color:var(--green)"></div>
+        <div id="statusLoginActionWrap" style="display:none">
+          <button type="button" class="secondary" style="width:100%" onclick="openLoginFromStatusResult()">🔐 Proceed to Login</button>
         </div>
       </div>
     </div>
@@ -285,259 +353,254 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);font-size:13.5px;b
       <div class="stat"><div class="num" id="homeVideos">0</div><div class="label" id="statVideosLbl">ভিডিও</div></div>
     </div>
 
-    <section class="block">
+    <section>
       <h2 id="tributeHeading">🙏 মনীষী ও মহাপুরুষ স্মরণ ও বাণী</h2>
-      <div id="tributeGrid" class="tribute-grid"></div>
+      <div id="tributeGrid" class="grid"></div>
     </section>
 
-    <section class="block">
+    <section>
       <h2 id="dirHeading">🩸 সদস্য তালিকা ও রক্তের গ্রুপ অনুসন্ধান</h2>
-      <div class="directory-toolbar">
-        <div class="field" style="margin:0"><label>Search Member (Name, ID, Village, District)</label><input id="dirSearchInput" oninput="renderMemberDirectory()" placeholder="নাম, Member ID বা গ্রাম লিখুন..."></div>
-        <div class="field" style="margin:0"><label>Blood Group</label>
-          <select id="dirBloodFilter" onchange="renderMemberDirectory()">
-            <option value="">All Blood Groups</option>
-            <option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option>
-            <option value="AB+">AB+</option><option value="AB-">AB-</option><option value="O+">O+</option><option value="O-">O-</option>
-          </select>
-        </div>
+      <div class="filter-bar">
+        <input id="dirSearchInput" oninput="renderMemberDirectory()" placeholder="নাম / ID / গ্রাম / জেলা খুঁজুন...">
+        <select id="dirBloodFilter" onchange="renderMemberDirectory()">
+          <option value="">All Blood Groups</option>
+          <option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option>
+          <option value="AB+">AB+</option><option value="AB-">AB-</option><option value="O+">O+</option><option value="O-">O-</option>
+        </select>
         <button type="button" class="secondary" onclick="resetDirectoryFilters()">Reset</button>
       </div>
       <div id="memberDirectoryGrid" class="grid"></div>
     </section>
 
-    <section class="block"><h2 id="postsHeading">👤 সদস্যদের পোস্ট</h2><div id="publicMemberPosts" class="grid"></div></section>
-    <section class="block"><h2 id="noticesHeading">📢 সর্বশেষ বিজ্ঞপ্তি</h2><div id="publicNotices" class="grid"></div></section>
-    <section class="block"><h2 id="eventsHeading">🎉 আসন্ন অনুষ্ঠান</h2><div id="publicEvents" class="grid"></div></section>
-    <section class="block"><h2 id="photosHeading">🖼️ Photo Gallery</h2><div id="publicPhotos" class="grid"></div></section>
-    <section class="block"><h2 id="videosHeading">🎥 Video Gallery</h2><div id="publicVideos" class="grid"></div></section>
-    <section class="block"><h2 id="customPagesHeading">📄 প্রকাশিত HTML পেজসমূহ</h2><div id="publicCustomPages" class="grid"></div></section>
+    <section><h2 id="postsHeading">👤 সদস্যদের পোস্ট</h2><div id="publicMemberPosts" class="grid"></div></section>
+    <section><h2 id="noticesHeading">📢 সর্বশেষ বিজ্ঞপ্তি</h2><div id="publicNotices" class="grid"></div></section>
+    <section><h2 id="eventsHeading">🎉 আসন্ন অনুষ্ঠান</h2><div id="publicEvents" class="grid"></div></section>
+    <section><h2 id="photosHeading">🖼️ Photo Gallery</h2><div id="publicPhotos" class="grid"></div></section>
+    <section><h2 id="videosHeading">🎥 Video Gallery</h2><div id="publicVideos" class="grid"></div></section>
+    <section><h2>📄 Custom HTML Pages</h2><div id="publicCustomPages" class="grid"></div></section>
 
-    <section class="block two-col">
+    <section class="two-col">
       <div class="panel">
         <h2 id="aboutHeading">🌿 আমাদের সম্পর্কে</h2>
         <p id="aboutText" style="color:var(--muted)">বাগিচা সবুজ সংঘ একটি সামাজিক ও সাংস্কৃতিক ক্লাব। এলাকার ঐক্য, শিক্ষা, সংস্কৃতি, রক্তদান ও জনসেবার লক্ষ্যে আমরা নিয়মিত কাজ করি।</p>
+        <h3 id="addressHeading" style="margin-top:16px">📍 ঠিকানা ও গুগল ম্যাপ</h3>
         <div class="digital-loc-card">
-          <h3 id="addressHeading" style="color:#fff">📍 ঠিকানা ও গুগল ম্যাপ</h3>
-          <p id="publicAddressBlock"></p>
-          <div id="locationDetailChips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
-          <div id="publicSocialLinks" class="social-row"></div>
+          <div id="publicAddressBlock" style="font-size:14px"></div>
+          <div id="locationDetailChips" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>
+          <div class="map-box">
+            <iframe id="mapIframe" src="https://maps.google.com/maps?q=Bagicha,Purba%20Medinipur,West%20Bengal&z=13&output=embed" loading="lazy"></iframe>
+          </div>
         </div>
       </div>
-      <div class="panel">
-        <iframe id="mapIframe" style="width:100%;height:310px;border:0;border-radius:14px" loading="lazy"></iframe>
-      </div>
-    </section>
 
-    <section class="block two-col">
       <div class="panel">
         <h2 id="reviewsHeading">⭐ Reviews / মতামত</h2>
         <form onsubmit="sendReview(event)">
-          <div class="field"><label>Your Name</label><input id="reviewName" required></div>
-          <div class="field"><label>Rating</label><select id="reviewRating"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select></div>
-          <div class="field"><label>Your Review</label><textarea id="reviewText" required></textarea></div>
+          <div class="field"><label>আপনার নাম *</label><input id="reviewName" required></div>
+          <div class="field"><label>রেটিং *</label>
+            <select id="reviewRating"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select>
+          </div>
+          <div class="field"><label>মতামত *</label><textarea id="reviewText" required></textarea></div>
           <button type="submit">Submit Review</button>
         </form>
         <div id="publicReviews" class="item-list"></div>
-      </div>
-      <div class="panel">
-        <h2 id="contactHeading">✉️ Contact Admin / বার্তা পাঠান</h2>
+
+        <h2 id="contactHeading" style="margin-top:22px">✉️ Contact Admin / বার্তা পাঠান</h2>
         <form onsubmit="sendMessage(event)">
-          <div class="field"><label>Your Name</label><input id="msgName" required></div>
-          <div class="field"><label>Email</label><input id="msgEmail" type="email" required></div>
-          <div class="field"><label>Message</label><textarea id="msgBody" required></textarea></div>
-          <button type="submit">Send Message</button>
+          <div class="field"><label>নাম *</label><input id="msgName" required></div>
+          <div class="field"><label>ইমেল *</label><input id="msgEmail" type="email" required></div>
+          <div class="field"><label>বার্তা *</label><textarea id="msgBody" required></textarea></div>
+          <button type="submit" class="secondary">Send Message</button>
         </form>
       </div>
     </section>
   </section>
 
-  <!-- CUSTOM HTML PAGE VIEWER -->
+  <!-- CUSTOM HTML PAGE VIEW -->
   <section id="customPageView" class="view">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
-      <h2 id="customPageTitleHeading" style="margin:0">📄 Page</h2>
-      <button type="button" class="secondary" onclick="showView('home')">← Back to Home</button>
-    </div>
-    <iframe id="customPageIframe" class="custom-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
-  </section>
-
-  <!-- CONSTITUTION VIEW (1-22 CLAUSES) -->
-  <section id="constitutionView" class="view">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
-      <h2 id="constPageTitle" style="margin:0">📜 ক্লাবের সংবিধান ও নিয়মাবলি (১–২২ ধারা)</h2>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" class="lang-btn" id="constConvertBtn" onclick="toggleLanguage()">🌐 Convert to English</button>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <h2 id="customPageTitleHeading" style="margin:0">📄 Custom Page</h2>
         <button type="button" class="secondary" onclick="showView('home')">← Back to Home</button>
       </div>
+      <iframe id="customPageIframe" style="width:100%;min-height:480px;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>
     </div>
-    <div id="editorPermissionBanner" class="editor-banner">
-      <span id="editorPermissionText">Visitor Mode: ধারাগুলো পড়ুন।</span>
-      <span class="badge" id="currentRoleBadge">Visitor</span>
+  </section>
+
+  <!-- CONSTITUTION VIEW -->
+  <section id="constitutionView" class="view">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 id="constPageTitle" style="margin:0">📜 ক্লাবের সংবিধান ও নিয়মাবলি (১–২২ ধারা)</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="badge" id="currentRoleBadge">Visitor Mode</span>
+          <button type="button" class="secondary" id="constConvertBtn" onclick="toggleLanguage()">🌐 Convert to English</button>
+          <button type="button" class="secondary" onclick="showView('home')">← হোম</button>
+        </div>
+      </div>
+      <div id="editorPermissionBanner" class="role-banner" style="margin-top:12px"></div>
+      <div id="constitutionDocBox" style="display:none;margin-top:10px" class="notice-banner"></div>
+      <div id="constitutionBoxGrid" class="clause-grid"></div>
     </div>
-    <div id="constitutionDocBox" class="panel" style="display:none;margin-bottom:16px"></div>
-    <div id="constitutionBoxGrid" class="clause-box-grid"></div>
   </section>
 
   <!-- LOGIN VIEW -->
   <section id="login" class="view">
-    <div class="auth-box" id="loginCardBox">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-        <span class="pill" id="loginPillText">CLUB ACCESS</span>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button type="button" class="lang-btn" id="loginConvertBtn" onclick="toggleLanguage()">🌐 Convert to English</button>
+    <div id="loginCardBox" class="panel form-panel" style="margin:18px auto">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <span class="badge" id="loginPillText">CLUB ACCESS</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="secondary" id="loginConvertBtn" onclick="toggleLanguage()">🌐 Convert to English</button>
           <button type="button" class="secondary" id="loginBackBtn" onclick="showView('home')">← Back</button>
         </div>
       </div>
-      <h2 id="loginTitle" style="margin-top:10px">লগইন</h2>
-      <p id="loginHelperText" style="color:var(--muted);font-size:13.5px;margin:0 0 14px"></p>
+      <h2 id="loginTitle" style="margin-bottom:4px">লগইন</h2>
+      <p id="loginHelperText" style="color:var(--muted);font-size:13.5px;margin-top:0">আপনার মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে লগইন করুন।</p>
       <form onsubmit="login(event)">
-        <div class="field"><label id="loginMobLabel">Mobile Number</label><input id="loginMobile" required></div>
-        <div class="field">
-          <label id="loginPassLabel">Password</label>
+        <div class="field"><label id="loginMobLabel">Mobile Number</label><input id="loginMobile" required placeholder="10-digit mobile"></div>
+        <div class="field"><label id="loginPassLabel">Password</label>
           <div class="pass-wrap">
             <input id="loginPass" type="password" required>
-            <button type="button" class="pass-toggle-btn" id="loginPassToggle" onclick="togglePasswordVisibility('loginPass','loginPassToggle')">Show</button>
+            <button type="button" class="secondary pass-toggle" id="loginPassToggleBtn" onclick="togglePasswordVisibility('loginPass','loginPassToggleBtn')">Show</button>
           </div>
         </div>
         <div class="field" id="loginCaptchaField">
           <label id="loginCaptchaLabel">Captcha Verification</label>
-          <div class="captcha-row">
-            <div class="captcha-badge" id="loginCaptchaEq">2 + 1 =</div>
-            <input id="loginCaptchaInput" type="number" required placeholder="উত্তর লিখুন">
+          <div style="display:flex;gap:8px;align-items:center">
+            <span id="loginCaptchaEq" class="badge" style="font-size:14px;padding:8px 12px">2 + 2 =</span>
+            <input id="loginCaptchaInput" type="number" required placeholder="Answer" style="max-width:140px">
+            <button type="button" class="secondary" onclick="generateLoginCaptcha()">↻</button>
           </div>
         </div>
-        <button type="submit" style="width:100%" id="loginSubmitBtn">Login</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <button type="submit" id="loginSubmitBtn">Login</button>
+          <button type="button" class="secondary" id="loginRegLink" onclick="showView('register')">Member Registration</button>
+        </div>
       </form>
-      <div class="auth-links">
-        <a href="javascript:void(0)" id="loginRegLink" onclick="showView('register')">Member Registration</a>
-        <a href="javascript:void(0)" onclick="showView('home')">🏠 Home Preview</a>
-      </div>
     </div>
   </section>
 
-  <!-- MEMBER REGISTRATION VIEW WITH CASCADING INDIA & WB DROPDOWNS -->
+  <!-- REGISTRATION VIEW -->
   <section id="register" class="view">
-    <div class="auth-box wide">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-        <span class="pill" id="regPillText">NEW APPLICANT</span>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button type="button" class="lang-btn" id="regConvertBtn" onclick="toggleLanguage()">🌐 Convert to English</button>
+    <div class="panel form-panel" style="margin:18px auto">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <span class="badge" id="regPillText">NEW APPLICANT</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="secondary" id="regConvertBtn" onclick="toggleLanguage()">🌐 Convert to English</button>
           <button type="button" class="secondary" onclick="showView('home')">← Back</button>
         </div>
       </div>
-      <h2 id="regPageTitle" style="margin-top:10px">Member Registration / সদস্য নিবন্ধন</h2>
+      <h2 id="regPageTitle">Member Registration / সদস্য নিবন্ধন</h2>
       <form onsubmit="register(event)">
-        <div class="form-grid-2">
-          <div class="field"><label id="regFirstLbl">First Name / প্রথম নাম *</label><input id="regFirst" required></div>
-          <div class="field"><label id="regLastLbl">Last Name / পদবি *</label><input id="regLast" required></div>
-          <div class="field"><label id="regMobLbl">Mobile Number / মোবাইল নম্বর *</label><input id="regMobile" required></div>
-          <div class="field"><label id="regEmailLbl">Email Address / ইমেল *</label><input id="regEmail" type="email" required></div>
-          <div class="field"><label id="regBloodLbl">Blood Group / রক্তের গ্রুপ *</label>
-            <select id="regBloodGroup" required>
-              <option value="">-- Select Blood Group --</option>
-              <option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option>
-              <option value="AB+">AB+</option><option value="AB-">AB-</option><option value="O+">O+</option><option value="O-">O-</option>
-            </select>
-          </div>
-          <div class="field"><label id="regPhotoLbl">Member Photo / সদস্যের ছবি *</label><input id="regMemberPhoto" type="file" accept="image/*" required onchange="handleRegPhotoSelect(this)"><div id="regPhotoPreviewBox" class="compress-box"><div id="regPhotoText"></div><img id="regPhotoPreview" src="" alt=""></div></div>
-          <div class="field"><label>Identity Proof Type *</label>
-            <select id="regIdProofType" required>
-              <option value="">-- Select ID Proof --</option>
-              <option value="Aadhaar Card">Aadhaar Card</option><option value="Voter ID">Voter ID</option>
-              <option value="PAN Card">PAN Card</option><option value="Driving Licence">Driving Licence</option>
-            </select>
-          </div>
-          <div class="field"><label>Identity Proof Number *</label><input id="regIdProofNumber" required></div>
-          <div class="field"><label id="regIdLbl">Identity Proof / পরিচয়পত্র *</label><input id="regIdProofFile" type="file" accept="image/*" required onchange="handleIdProofSelect(this)"><div id="regIdProofBox" class="compress-box"><div id="regIdProofText"></div><img id="regIdProofPreview" src="" alt=""></div></div>
+        <div class="field"><label id="regFirstLbl">First Name / প্রথম নাম *</label><input id="regFirst" required></div>
+        <div class="field"><label id="regLastLbl">Last Name / পদবি *</label><input id="regLast" required></div>
+        <div class="field"><label id="regMobLbl">Mobile Number / মোবাইল নম্বর *</label><input id="regMobile" required pattern="[0-9]{10,15}"></div>
+        <div class="field"><label id="regEmailLbl">Email Address / ইমেল *</label><input id="regEmail" type="email" required></div>
+        <div class="field"><label id="regBloodLbl">Blood Group / রক্তের গ্রুপ *</label>
+          <select id="regBloodGroup" required>
+            <option value="">-- Select Blood Group --</option>
+            <option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option>
+            <option value="AB+">AB+</option><option value="AB-">AB-</option><option value="O+">O+</option><option value="O-">O-</option>
+          </select>
+        </div>
+        <div class="field"><label id="regPhotoLbl">Member Photo / সদস্যের ছবি *</label>
+          <input id="regMemberPhoto" type="file" accept="image/*" required onchange="handleRegPhotoSelect(this)">
+          <div id="regPhotoPreviewBox" class="compress-box"><div id="regPhotoText"></div><img id="regPhotoPreview" src="" alt=""></div>
+        </div>
+        <div class="field"><label id="regIdLbl">Identity Proof / পরিচয়পত্র *</label>
+          <select id="regIdProofType" required>
+            <option value="Aadhaar Card">Aadhaar Card</option>
+            <option value="Voter ID">Voter ID</option>
+            <option value="PAN Card">PAN Card</option>
+            <option value="Driving Licence">Driving Licence</option>
+          </select>
+          <input id="regIdProofNumber" required placeholder="ID Number" style="margin-top:6px">
+          <input id="regIdProofFile" type="file" accept="image/*" required onchange="handleIdProofSelect(this)" style="margin-top:6px">
+          <div id="regIdProofBox" class="compress-box"><div id="regIdProofText"></div><img id="regIdProofPreview" src="" alt=""></div>
+        </div>
 
-          <!-- CASCADING ADDRESS DROPDOWNS -->
-          <div class="field"><label id="regCountryLbl">1. Country / দেশ *</label><select id="regCountry" required onchange="onCountryChange()"></select></div>
-          <div class="field"><label id="regStateLbl">2. State / রাজ্য *</label><select id="regState" required onchange="onStateChange()"></select></div>
-          <div class="field"><label id="regSubStateLbl">3. Sub-State / Division *</label><select id="regSubState" required onchange="onSubStateChange()"></select></div>
-          <div class="field"><label id="regDistLbl">4. District / জেলা *</label><select id="regDistrict" required onchange="onDistrictChange()"></select></div>
-          <div class="field"><label id="regSubDistLbl">5. Block / Police Station / Land & Revenue Office *</label><select id="regSubDistrict" required onchange="onSubDistrictChange()"></select></div>
-          <div class="field"><label id="regLocalTypeLbl">6. Gram Panchayat / Municipality *</label>
-            <select id="regLocalType" required onchange="onLocalTypeChange()">
-              <option value="">-- Select --</option>
-              <option value="Gram Panchayat">Gram Panchayat</option>
-              <option value="Municipality">Municipality</option>
-            </select>
-          </div>
-          <div class="field"><label id="regLocalNameLbl">7. GP / Municipality Name *</label>
-            <select id="regLocalName" required onchange="onLocalNameChange()"></select>
-            <input id="regCustomLocalName" style="display:none;margin-top:8px" placeholder="GP / Municipality নাম লিখুন">
-          </div>
-          <div class="field"><label id="regSubVillLbl">8. Sub-Village / Para / Ward *</label><input id="regSubVillage" required placeholder="পাড়া বা ওয়ার্ড লিখুন"></div>
-          <div class="field"><label id="regVillLbl">9. Village / Mouza (Land Record) *</label>
-            <select id="regVillage" required onchange="onVillageChange()"></select>
-            <input id="regCustomVillage" style="display:none;margin-top:8px" placeholder="Village / Mouza নাম লিখুন">
-          </div>
-          <div class="field"><label id="regPinLbl">10. PIN Code *</label><input id="regPin" maxlength="6" pattern="[0-9]{6}" required placeholder="721425"></div>
-          <div class="field"><label id="regPassLbl">Password *</label>
-            <div class="pass-wrap">
-              <input id="regPass" type="password" minlength="4" required>
-              <button type="button" class="pass-toggle-btn" id="regPassToggle" onclick="togglePasswordVisibility('regPass','regPassToggle')">Show</button>
-            </div>
+        <div class="field"><label id="regCountryLbl">1. Country / দেশ *</label><select id="regCountry" required onchange="onCountryChange()"></select></div>
+        <div class="field"><label id="regStateLbl">2. State / রাজ্য *</label><select id="regState" required onchange="onStateChange()"></select></div>
+        <div class="field"><label id="regSubStateLbl">3. Sub-State / Division *</label><select id="regSubState" required onchange="onSubStateChange()"></select></div>
+        <div class="field"><label id="regDistLbl">4. District / জেলা *</label><select id="regDistrict" required onchange="onDistrictChange()"></select></div>
+        <div class="field"><label id="regSubDistLbl">5. Block / Police Station / Land & Revenue Office *</label><select id="regSubDistrict" required onchange="onSubDistrictChange()"></select></div>
+        <div class="field"><label id="regLocalTypeLbl">6. Gram Panchayat / Municipality *</label>
+          <select id="regLocalType" required onchange="onLocalTypeChange()">
+            <option value="">-- Select Type --</option>
+            <option value="Gram Panchayat">Gram Panchayat</option>
+            <option value="Municipality">Municipality</option>
+          </select>
+        </div>
+        <div class="field"><label id="regLocalNameLbl">7. GP / Municipality Name *</label>
+          <select id="regLocalName" required onchange="onLocalNameChange()"></select>
+          <input id="regCustomLocalName" style="display:none;margin-top:6px" placeholder="Enter GP / Municipality Name">
+        </div>
+        <div class="field"><label id="regSubVillLbl">8. Sub-Village / Para / Ward *</label><input id="regSubVillage" required placeholder="যেমন: বাগিচা পাড়া / Ward 1"></div>
+        <div class="field"><label id="regVillLbl">9. Village / Mouza (Land Record) *</label>
+          <select id="regVillage" required onchange="onVillageChange()"></select>
+          <input id="regCustomVillage" style="display:none;margin-top:6px" placeholder="Enter Village / Mouza">
+        </div>
+        <div class="field"><label id="regPinLbl">10. PIN Code *</label><input id="regPin" required maxlength="6" pattern="[0-9]{6}" placeholder="721425"></div>
+        <div class="field"><label id="regPassLbl">Password *</label>
+          <div class="pass-wrap">
+            <input id="regPass" type="password" required minlength="4">
+            <button type="button" class="secondary pass-toggle" id="regPassToggleBtn" onclick="togglePasswordVisibility('regPass','regPassToggleBtn')">Show</button>
           </div>
         </div>
 
         <div class="pledge-box">
-          <div class="pledge-head">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
             <b id="pledgeTitle">📜 ক্লাবের সংবিধান ও নিয়মাবলি</b>
             <button type="button" class="secondary" id="readConstBtn" onclick="openConstitutionReaderModal()">📖 Read Constitution</button>
           </div>
-          <label class="pledge-check"><input type="checkbox" id="regConstPledge" required><span id="pledgeCheckText">আমি ক্লাবের সংবিধান ও নিয়মাবলি সম্পূর্ণ পড়েছি এবং মেনে চলার অঙ্গীকার করছি। (Mandatory)</span></label>
+          <label class="pledge-check"><input id="regConstPledge" type="checkbox" required><span id="pledgeCheckText">আমি ক্লাবের সংবিধান ও নিয়মাবলি সম্পূর্ণ পড়েছি এবং মেনে চলার অঙ্গীকার করছি। (Mandatory)</span></label>
         </div>
-        <button type="submit" style="width:100%" id="regSubmitBtn">Submit Member Registration</button>
+        <button type="submit" id="regSubmitBtn">Submit Member Registration</button>
       </form>
     </div>
   </section>
 
-  <!-- MEMBER VIEW -->
+  <!-- MEMBER DASHBOARD VIEW -->
   <section id="member" class="view">
     <div class="panel">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        <div>
-          <h2 id="memberWelcome" style="margin:0">স্বাগতম</h2>
-          <p id="memberInfo" style="color:var(--muted);margin:4px 0 0"></p>
-        </div>
+        <div><h2 id="memberWelcome" style="margin:0"></h2><div id="memberInfo" style="color:var(--muted);font-size:13.5px"></div></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="badge" id="memberBadge"></span>
           <button type="button" class="secondary" onclick="showView('home')">🏠 Home Preview</button>
-          <span class="badge" id="memberBadge">Member</span>
+          <button type="button" class="secondary" onclick="showView('constitutionView')">📜 সংবিধান (২২ ধারা)</button>
         </div>
       </div>
       <div id="memberDashboardCard" style="margin-top:14px"></div>
-      <div class="no-print" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <div class="no-print" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
         <button type="button" onclick="printSeparate('idcard')">🖨️ Print ID Card (Separate Page)</button>
         <button type="button" class="secondary" onclick="downloadIdCardPDF()">📄 Download ID Card PDF</button>
         <button type="button" class="secondary" onclick="downloadIdCardJPEG()">🖼️ Download ID Card JPEG</button>
         <button type="button" class="secondary" onclick="printSeparate('letter')">🖨️ Print Approval Letter (Separate Page)</button>
       </div>
-      <div id="memberIdCardWrap"></div>
-      <div id="memberApprovalLetterWrap"></div>
+      <div id="memberIdCardWrap" style="margin-top:12px"></div>
+      <div id="memberApprovalLetterWrap" style="margin-top:16px"></div>
     </div>
   </section>
 
-  <!-- ADMIN VIEW -->
+  <!-- ADMIN PANEL VIEW -->
   <section id="admin" class="view">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap">
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <h2 id="adminPanelHeading" style="margin:0">⚙️ Admin Control Panel</h2>
-        <button type="button" class="secondary" onclick="showView('home')">🏠 Home Preview</button>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <button type="button" class="secondary" onclick="exportPortalExcel()">📥 Export Excel (.xls)</button>
-        <button type="button" class="secondary" onclick="exportPortalPDF()">📄 Export PDF</button>
-        <button type="button" class="lang-btn" id="adminConvertBtn" onclick="toggleLanguage()">🌐 Convert to English</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <div><h2 id="adminPanelHeading" style="margin:0">⚙️ Admin Control Panel</h2></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
         <span class="badge" id="adminRolePill">Administrator</span>
+        <button type="button" class="secondary" onclick="showView('home')">🏠 Home Preview</button>
+        <button type="button" class="secondary" id="adminConvertBtn" onclick="toggleLanguage()">🌐 Convert to English</button>
+        <button type="button" class="secondary" onclick="exportPortalExcel()">📥 Export Excel</button>
+        <button type="button" class="secondary" onclick="exportPortalPDF()">📄 Export PDF</button>
       </div>
     </div>
 
     <div class="admin-layout">
-      <aside class="side">
+      <aside class="side no-print">
         <button type="button" class="active" onclick="adminTab('overview',this)">📊 Overview</button>
         <button type="button" onclick="adminTab('sitePublish',this)">🌐 Publish & Login Adjust</button>
-        <button type="button" onclick="adminTab('htmlPages',this)">📄 New HTML Page</button>
+        <button type="button" onclick="adminTab('htmlPages',this)">📄 New HTML Page Update</button>
         <button type="button" onclick="adminTab('masterAddress',this)">🗺️ Master Address (India/WB)</button>
         <button type="button" onclick="adminTab('editLogs',this)">📝 System Edit Log</button>
         <button type="button" onclick="adminTab('roleAssign',this)">🔐 User Type & Task Assign</button>
@@ -566,16 +629,18 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);font-size:13.5px;b
             <div class="stat"><div class="num" id="adminPhotos">0</div><div class="label">Photos</div></div>
             <div class="stat"><div class="num" id="adminVideos">0</div><div class="label">Videos</div></div>
           </div>
-          <div class="panel" style="margin-bottom:16px">
+          <div class="panel" style="margin-top:14px;margin-bottom:16px">
             <div class="chart-grid">
               <div id="adminBarChart"></div>
               <div id="adminChartLegend" class="legend-list"></div>
             </div>
           </div>
-          <div class="panel"><h3 id="adminOverviewTitle">Admin Control</h3><p id="adminOverviewDesc" style="color:var(--muted)">Site Publish On/Off, Login Section Adjust, New HTML Page Update, Bulk ID Card, Master Address, System Edit Log, Excel/PDF Export, System Backup ও Club Pad/Seal পরিচালনা করুন।</p></div>
+          <div class="panel">
+            <h3 id="adminOverviewTitle">Admin Control</h3>
+            <p id="adminOverviewDesc" style="color:var(--muted)">Site Publish On/Off, Login Section Adjust, New HTML Page Update, Bulk ID Card, Master Address, System Edit Log, Excel/PDF Export, System Backup ও Club Pad/Seal পরিচালনা করুন।</p>
+          </div>
         </div>
 
-        <!-- SITE PUBLISH ON/OFF & LOGIN SECTION ADJUSTER -->
         <div id="tab-sitePublish" class="admin-tab">
           <div class="panel form-panel">
             <h3>🌐 Site Publish On/Off</h3>
@@ -611,7 +676,6 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);font-size:13.5px;b
           </div>
         </div>
 
-        <!-- NEW HTML PAGE UPLOAD / UPDATE -->
         <div id="tab-htmlPages" class="admin-tab">
           <div class="panel form-panel">
             <h3>📄 New HTML Page Add / Update</h3>
@@ -629,24 +693,8 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);font-size:13.5px;b
           <div id="adminHtmlPageList" class="item-list"></div>
         </div>
 
-        <!-- MASTER ADDRESS DATABASE & ADMIN EDITOR + CSV BULK IMPORTER -->
         <div id="tab-masterAddress" class="admin-tab">
           <div class="panel form-panel">
-            <h3>📥 Bulk CSV Importer (Master Address)</h3>
-            <p style="color:var(--muted);font-size:13.5px">CSV কলাম ক্রম: <code>Country, State, Division, District, Block/PS/Land Office, Type, GP/Municipality, Village/Mouza, PIN</code></p>
-            <div class="field">
-              <label>Select CSV File (.csv)</label>
-              <input id="masterAddressCsvFile" type="file" accept=".csv,text/csv">
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" onclick="importMasterAddressCSV()">⬆️ Import CSV Records</button>
-              <button type="button" class="secondary" onclick="downloadSampleMasterAddressCSV()">📄 Download Sample CSV</button>
-              <button type="button" class="secondary" onclick="exportMasterAddressExcel()">📥 Export Master Sheet (.xls)</button>
-            </div>
-            <div id="csvImportStatus" class="status-result" style="display:none"></div>
-          </div>
-
-          <div class="panel form-panel" style="margin-top:16px">
             <h3>🗺️ Master Address Sheet / Database (India · West Bengal Land, Revenue, Police & All States)</h3>
             <p style="color:var(--muted);font-size:13.5px">এখানে সংরক্ষিত ডেটা Member Registration ড্রপডাউনে ধারাবাহিকভাবে (Country → State → Division → District → Block/PS/Land → GP/Municipality → Village/Mouza → PIN) ব্যবহৃত হয়। নতুন রেকর্ড যোগ বা এডিট করতে পারেন।</p>
             <form onsubmit="saveMasterAddressRecord(event)">
@@ -668,13 +716,13 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);font-size:13.5px;b
               <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <button type="submit" id="maSaveBtn">💾 Save Master Address</button>
                 <button type="button" class="secondary" onclick="resetMasterAddressForm()">Clear / New</button>
+                <button type="button" class="secondary" onclick="exportMasterAddressExcel()">📥 Export Master Sheet (.xls)</button>
               </div>
             </form>
           </div>
           <div id="masterAddressList" class="item-list"></div>
         </div>
 
-        <!-- SYSTEM EDIT LOG -->
         <div id="tab-editLogs" class="admin-tab">
           <div class="panel">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
@@ -689,7 +737,6 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);font-size:13.5px;b
           </div>
         </div>
 
-        <!-- FULL SYSTEM BACKUP & RESTORE TAB -->
         <div id="tab-systemBackup" class="admin-tab">
           <div class="panel form-panel">
             <h3 id="backupHeading">💾 Full System Backup & Restore</h3>
@@ -716,7 +763,6 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);font-size:13.5px;b
           </div>
         </div>
 
-        <!-- USER TYPE & TASK ASSIGN TAB -->
         <div id="tab-roleAssign" class="admin-tab">
           <div class="panel">
             <h3>🔐 User Type ও কাজ অ্যাসাইন করুন</h3>
@@ -757,7 +803,6 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);font-size:13.5px;b
           </div>
         </div>
 
-        <!-- CLUB NAME, ESTABLISH YEAR, REG NO, SOCIAL LINKS, CLUB PAD & SEAL -->
         <div id="tab-clubSettings" class="admin-tab">
           <div class="panel form-panel">
             <h3>🏛️ Club Name, Establish Year, Reg. No., Social Links, Club Pad & Seal</h3>
@@ -782,13 +827,13 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);font-size:13.5px;b
           </div>
         </div>
 
-        <!-- MEMBERS + BULK ID CARD + SEPARATE ID CARD & APPROVAL LETTER -->
         <div id="tab-members" class="admin-tab">
           <div class="panel">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
               <h3 style="margin:0">👥 Approved Members (Bulk ID Card, Renewal, Edit & Approval Letter)</h3>
               <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap">
                 <button type="button" onclick="openBulkIdCards()">🪪 Bulk ID Cards</button>
+                <button type="button" class="secondary" onclick="downloadBulkIdCardsZIP()">⬇️ Bulk ID Cards (ZIP/Bundle)</button>
                 <button type="button" class="secondary" onclick="printBulkIdCards()">🖨️ Print Bulk ID Cards</button>
               </div>
             </div>
@@ -814,7 +859,6 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);font-size:13.5px;b
               </form>
             </div>
 
-            <!-- SEPARATE ID CARD PREVIEW & DOWNLOADS -->
             <div id="idCardPreviewArea" style="display:none">
               <div class="no-print" style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
                 <button type="button" onclick="printSeparate('idcard')">🖨️ Print ID Card (Separate Page)</button>
@@ -825,7 +869,6 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);font-size:13.5px;b
               <div id="idCardPreviewContent" style="margin-top:12px"></div>
             </div>
 
-            <!-- SEPARATE APPROVAL LETTER PREVIEW -->
             <div id="approvalLetterArea" style="display:none">
               <div class="no-print" style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
                 <button type="button" onclick="printSeparate('letter')">🖨️ Print Approval Letter (Separate Page)</button>
@@ -843,7 +886,6 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);font-size:13.5px;b
           </div>
         </div>
 
-        <!-- CONSTITUTION EDITOR & DOCUMENT UPLOAD -->
         <div id="tab-constManage" class="admin-tab">
           <div class="panel form-panel">
             <h3>📜 সংবিধান ধারা (১–২২) সম্পাদনা ও ডকুমেন্ট আপলোড</h3>
@@ -866,7 +908,6 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);font-size:13.5px;b
           <div id="adminClauseList" class="item-list"></div>
         </div>
 
-        <!-- TRIBUTE / MONISHI & BANI ADD + EDIT + PICTURE UPLOAD -->
         <div id="tab-tributeManage" class="admin-tab">
           <div class="panel form-panel">
             <h3>🙏 মনীষী / মহাপুরুষ ছবি আপলোড ও বাণী Add / Edit</h3>
@@ -906,7 +947,6 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);font-size:13.5px;b
           <div id="memberPostAdminList" class="item-list"></div>
         </div>
 
-        <!-- SCHEDULED NOTICE PUBLISH WITH DATE & TIME -->
         <div id="tab-notices" class="admin-tab">
           <div class="panel form-panel">
             <h3>📢 New Notice (Publish Date & Time)</h3>
@@ -1049,19 +1089,26 @@ const DEFAULT_MASTER_ADDRESS = [
   { id: 102, country: "India", state: "West Bengal", subState: "Medinipur Division", district: "Purba Medinipur", subDistrict: "Bhupatinagar PS / Contai-II Block / BL&LRO", localType: "Gram Panchayat", localName: "Dulalpur", village: "Jhanphuli Bibichak (Mouza JL-114)", pin: "721425" },
   { id: 103, country: "India", state: "West Bengal", subState: "Medinipur Division", district: "Purba Medinipur", subDistrict: "Contai PS / Contai-I Block / BL&LRO", localType: "Gram Panchayat", localName: "Sabajput", village: "Khelar", pin: "721401" },
   { id: 104, country: "India", state: "West Bengal", subState: "Medinipur Division", district: "Purba Medinipur", subDistrict: "Contai PS / Municipality", localType: "Municipality", localName: "Contai Municipality", village: "Ward 2", pin: "721401" },
-  { id: 105, country: "India", state: "West Bengal", subState: "Medinipur Division", district: "Paschim Medinipur", subDistrict: "Kotwali PS / Medinipur Sadar Block", localType: "Gram Panchayat", localName: "Chandra", village: "Mohanpur", pin: "721102" },
-  { id: 106, country: "India", state: "West Bengal", subState: "Presidency Division", district: "North 24 Parganas", subDistrict: "Barasat PS / Barasat-I Block", localType: "Gram Panchayat", localName: "Kadihati", village: "Chakla", pin: "700124" },
-  { id: 107, country: "India", state: "West Bengal", subState: "Presidency Division", district: "Kolkata", subDistrict: "Park Street PS / Borough VII", localType: "Municipality", localName: "Kolkata Municipal Corporation", village: "Ward 63", pin: "700016" },
-  { id: 108, country: "India", state: "West Bengal", subState: "Burdwan Division", district: "Purba Bardhaman", subDistrict: "Bardhaman PS / Bardhaman-I Block", localType: "Gram Panchayat", localName: "Rayna", village: "Sankari", pin: "713101" },
-  { id: 109, country: "India", state: "West Bengal", subState: "Jalpaiguri Division", district: "Darjeeling", subDistrict: "Siliguri PS / Matigara Block", localType: "Gram Panchayat", localName: "Patharghata", village: "Matigara", pin: "734010" },
-  { id: 110, country: "India", state: "West Bengal", subState: "Malda Division", district: "Malda", subDistrict: "English Bazar PS / Block", localType: "Gram Panchayat", localName: "Jadupur", village: "Jadupur", pin: "732101" },
-  { id: 111, country: "India", state: "Odisha", subState: "Central Division", district: "Balasore", subDistrict: "Jaleswar PS / Block", localType: "Gram Panchayat", localName: "Raibania", village: "Raibania", pin: "756086" },
-  { id: 112, country: "India", state: "Jharkhand", subState: "Kolhan Division", district: "East Singhbhum", subDistrict: "Jamshedpur PS / Golmuri Block", localType: "Municipality", localName: "Jamshedpur NAC", village: "Sakchi", pin: "831001" },
-  { id: 113, country: "India", state: "Bihar", subState: "Patna Division", district: "Patna", subDistrict: "Danapur PS / Block", localType: "Municipality", localName: "Danapur Parishad", village: "Khagaul", pin: "801503" },
-  { id: 114, country: "India", state: "Maharashtra", subState: "Konkan Division", district: "Mumbai Suburban", subDistrict: "Andheri PS / Ward H-East", localType: "Municipality", localName: "BMC", village: "Andheri East", pin: "400069" },
-  { id: 115, country: "India", state: "Delhi", subState: "Central Delhi Division", district: "New Delhi", subDistrict: "Connaught Place PS / Zone", localType: "Municipality", localName: "NDMC", village: "Connaught Place", pin: "110001" },
-  { id: 116, country: "India", state: "Tamil Nadu", subState: "Chennai Division", district: "Chennai", subDistrict: "T. Nagar PS / Zone IX", localType: "Municipality", localName: "Greater Chennai Corp", village: "T. Nagar", pin: "600017" },
-  { id: 117, country: "India", state: "Karnataka", subState: "Bengaluru Division", district: "Bengaluru Urban", subDistrict: "Indiranagar PS / East Zone", localType: "Municipality", localName: "BBMP", village: "Indiranagar", pin: "560038" }
+  { id: 105, country: "India", state: "West Bengal", subState: "Medinipur Division", district: "Purba Medinipur", subDistrict: "Egra PS / Egra-I Block / BL&LRO", localType: "Gram Panchayat", localName: "Jerthan", village: "Jerthan", pin: "721429" },
+  { id: 106, country: "India", state: "West Bengal", subState: "Medinipur Division", district: "Purba Medinipur", subDistrict: "Tamluk PS / Tamluk Block / BL&LRO", localType: "Municipality", localName: "Tamluk Municipality", village: "Ward 10", pin: "721636" },
+  { id: 107, country: "India", state: "West Bengal", subState: "Medinipur Division", district: "Paschim Medinipur", subDistrict: "Kotwali PS / Medinipur Sadar Block / BL&LRO", localType: "Gram Panchayat", localName: "Chandra", village: "Mohanpur", pin: "721102" },
+  { id: 108, country: "India", state: "West Bengal", subState: "Presidency Division", district: "North 24 Parganas", subDistrict: "Barasat PS / Barasat-I Block / BL&LRO", localType: "Gram Panchayat", localName: "Kadihati", village: "Chakla", pin: "700124" },
+  { id: 109, country: "India", state: "West Bengal", subState: "Presidency Division", district: "South 24 Parganas", subDistrict: "Baruipur PS / Baruipur Block / BL&LRO", localType: "Municipality", localName: "Baruipur Municipality", village: "Ward 5", pin: "700144" },
+  { id: 110, country: "India", state: "West Bengal", subState: "Presidency Division", district: "Kolkata", subDistrict: "Park Street PS / Borough VII", localType: "Municipality", localName: "Kolkata Municipal Corporation", village: "Ward 63", pin: "700016" },
+  { id: 111, country: "India", state: "West Bengal", subState: "Presidency Division", district: "Howrah", subDistrict: "Shibpur PS / Howrah Municipal Corp", localType: "Municipality", localName: "Howrah Municipal Corporation", village: "Ward 31", pin: "711102" },
+  { id: 112, country: "India", state: "West Bengal", subState: "Burdwan Division", district: "Purba Bardhaman", subDistrict: "Bardhaman PS / Bardhaman-I Block / BL&LRO", localType: "Gram Panchayat", localName: "Rayna", village: "Sankari", pin: "713101" },
+  { id: 113, country: "India", state: "West Bengal", subState: "Jalpaiguri Division", district: "Darjeeling", subDistrict: "Siliguri PS / Matigara Block / BL&LRO", localType: "Gram Panchayat", localName: "Patharghata", village: "Matigara", pin: "734010" },
+  { id: 114, country: "India", state: "West Bengal", subState: "Malda Division", district: "Malda", subDistrict: "English Bazar PS / Block / BL&LRO", localType: "Gram Panchayat", localName: "Jadupur", village: "Jadupur", pin: "732101" },
+  { id: 115, country: "India", state: "Odisha", subState: "Central Division", district: "Balasore", subDistrict: "Jaleswar PS / Block / Tahasil", localType: "Gram Panchayat", localName: "Raibania", village: "Raibania", pin: "756086" },
+  { id: 116, country: "India", state: "Jharkhand", subState: "Kolhan Division", district: "East Singhbhum", subDistrict: "Jamshedpur PS / Golmuri Block", localType: "Municipality", localName: "Jamshedpur NAC", village: "Sakchi", pin: "831001" },
+  { id: 117, country: "India", state: "Bihar", subState: "Patna Division", district: "Patna", subDistrict: "Danapur PS / Block / Circle", localType: "Municipality", localName: "Danapur Parishad", village: "Khagaul", pin: "801503" },
+  { id: 118, country: "India", state: "Maharashtra", subState: "Konkan Division", district: "Mumbai Suburban", subDistrict: "Andheri PS / Ward H-East", localType: "Municipality", localName: "BMC", village: "Andheri East", pin: "400069" },
+  { id: 119, country: "India", state: "Delhi", subState: "Central Delhi Division", district: "New Delhi", subDistrict: "Connaught Place PS / Zone", localType: "Municipality", localName: "NDMC", village: "Connaught Place", pin: "110001" },
+  { id: 120, country: "India", state: "Tamil Nadu", subState: "Chennai Division", district: "Chennai", subDistrict: "T. Nagar PS / Zone IX", localType: "Municipality", localName: "Greater Chennai Corp", village: "T. Nagar", pin: "600017" },
+  { id: 121, country: "India", state: "Karnataka", subState: "Bengaluru Division", district: "Bengaluru Urban", subDistrict: "Indiranagar PS / East Zone", localType: "Municipality", localName: "BBMP", village: "Indiranagar", pin: "560038" },
+  { id: 122, country: "India", state: "Assam", subState: "Lower Assam Division", district: "Kamrup Metropolitan", subDistrict: "Dispur PS / Revenue Circle", localType: "Municipality", localName: "Guwahati Municipal Corp", village: "Dispur", pin: "781006" },
+  { id: 123, country: "India", state: "Uttar Pradesh", subState: "Varanasi Division", district: "Varanasi", subDistrict: "Dashashwamedh PS / Sadar Tehsil", localType: "Municipality", localName: "Varanasi Nagar Nigam", village: "Godowlia", pin: "221001" },
+  { id: 124, country: "India", state: "Rajasthan", subState: "Jaipur Division", district: "Jaipur", subDistrict: "Johari Bazar PS / Jaipur Tehsil", localType: "Municipality", localName: "Jaipur Nagar Nigam", village: "Bapu Nagar", pin: "302015" }
 ];
 
 const DEFAULT_CLAUSES = [
@@ -1461,103 +1508,6 @@ window.deleteMasterAddress = async function(id){
   await save();
 };
 
-/* CSV PARSER & BULK IMPORTER FOR MASTER ADDRESS */
-function parseCSVText(text){
-  const rows = [];
-  let cur = '', inQuotes = false, row = [];
-  for(let i=0;i<text.length;i++){
-    const ch = text[i], next = text[i+1];
-    if(inQuotes){
-      if(ch === '"' && next === '"'){ cur += '"'; i++; }
-      else if(ch === '"'){ inQuotes = false; }
-      else { cur += ch; }
-    } else {
-      if(ch === '"'){ inQuotes = true; }
-      else if(ch === ','){ row.push(cur.trim()); cur = ''; }
-      else if(ch === '\n' || (ch === '\r' && next === '\n')){
-        row.push(cur.trim()); cur = '';
-        if(ch === '\r') i++;
-        if(row.some(cell => cell !== '')) rows.push(row);
-        row = [];
-      } else { cur += ch; }
-    }
-  }
-  if(cur !== '' || row.length){ row.push(cur.trim()); if(row.some(cell => cell !== '')) rows.push(row); }
-  return rows;
-}
-
-window.downloadSampleMasterAddressCSV = function(){
-  const sample = [
-    ['Country','State','Division','District','Block/PS/Land Office','Type','GP/Municipality','Village/Mouza','PIN'],
-    ['India','West Bengal','Medinipur Division','Purba Medinipur','Bhupatinagar PS / Contai-II Block / BL&LRO','Gram Panchayat','Dulalpur','Bagicha (Mouza JL-112)','721425'],
-    ['India','West Bengal','Medinipur Division','Purba Medinipur','Egra PS / Egra-I Block / BL&LRO','Gram Panchayat','Jerthan','Jerthan','721429'],
-    ['India','West Bengal','Presidency Division','South 24 Parganas','Diamond Harbour PS / Block','Municipality','Diamond Harbour Municipality','Ward 4','743331']
-  ];
-  const csv = '\uFEFF' + sample.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href = url; a.download = 'sample-master-address.csv'; a.click();
-  URL.revokeObjectURL(url);
-};
-
-window.importMasterAddressCSV = function(){
-  if(!current || current.role !== 'admin') return alert('Admin login required');
-  const f = $('masterAddressCsvFile').files?.[0];
-  if(!f) return alert('অনুগ্রহ করে একটি .csv ফাইল নির্বাচন করুন।');
-  const reader = new FileReader();
-  reader.onload = async () => {
-    try{
-      const rows = parseCSVText(String(reader.result || ''));
-      if(!rows.length) return alert('CSV ফাইলে কোনো ডেটা পাওয়া যায়নি।');
-      const firstCell = (rows[0][0] || '').toLowerCase();
-      const startIdx = (firstCell === 'country' || firstCell === 'দেশ') ? 1 : 0;
-      let added = 0, skipped = 0;
-      for(let i=startIdx;i<rows.length;i++){
-        const cols = rows[i];
-        const country = (cols[0] || 'India').trim();
-        const state = (cols[1] || 'West Bengal').trim();
-        const subState = (cols[2] || '').trim();
-        const district = (cols[3] || '').trim();
-        const subDistrict = (cols[4] || '').trim();
-        const rawType = (cols[5] || 'Gram Panchayat').trim();
-        const localType = /municipality/i.test(rawType) ? 'Municipality' : 'Gram Panchayat';
-        const localName = (cols[6] || '').trim();
-        const village = (cols[7] || '').trim();
-        const pin = (cols[8] || '').replace(/\D/g,'').slice(0,6);
-        if(!state || !district || !subDistrict || !localName || !village){ skipped++; continue; }
-        const dup = db.masterAddress.some(x =>
-          x.country.toLowerCase() === country.toLowerCase() &&
-          x.state.toLowerCase() === state.toLowerCase() &&
-          x.district.toLowerCase() === district.toLowerCase() &&
-          x.subDistrict.toLowerCase() === subDistrict.toLowerCase() &&
-          x.localName.toLowerCase() === localName.toLowerCase() &&
-          x.village.toLowerCase() === village.toLowerCase()
-        );
-        if(dup){ skipped++; continue; }
-        db.masterAddress.unshift({
-          id: Date.now() + Math.floor(Math.random()*100000) + i,
-          country, state, subState, district, subDistrict, localType, localName, village, pin
-        });
-        added++;
-      }
-      $('masterAddressCsvFile').value = '';
-      if($('csvImportStatus')){
-        $('csvImportStatus').style.display = 'block';
-        $('csvImportStatus').textContent = `✅ Imported ${added} new address record(s), skipped ${skipped} duplicate/incomplete row(s).`;
-      }
-      if(added > 0){
-        recordEditLog('Master Address', 'Bulk CSV Import', `Added ${added} records, skipped ${skipped}`);
-        await save();
-      } else {
-        alert(`কোনো নতুন রেকর্ড যোগ হয়নি (Skipped: ${skipped})।`);
-      }
-    }catch(err){
-      alert('CSV ফাইল পড়তে সমস্যা হয়েছে। সঠিক CSV ফরম্যাট ব্যবহার করুন।');
-    }
-  };
-  reader.readAsText(f);
-};
-
 function downloadCSVAsExcel(filename, headers, rows){
   const escCsv = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const csv = '\uFEFF' + [headers.map(escCsv).join(','), ...rows.map(r => r.map(escCsv).join(','))].join('\n');
@@ -1885,7 +1835,6 @@ window.register = async function(e){
   window.resetAddressDropdowns(); window.showView('home');
 };
 
-/* REGISTRATION STATUS SEARCH BY SINGLE SEARCH BOX + DIRECT LOGIN BUTTON */
 window.checkRegistrationStatus = async function(e){
   e.preventDefault();
   const q = ($('statusSearchInput').value || '').trim().toLowerCase();
@@ -1911,9 +1860,7 @@ window.checkRegistrationStatus = async function(e){
     if($('loginMobile')) $('loginMobile').value = m.mobile || '';
   }
 };
-window.openLoginFromStatusResult = function(){
-  showView('login');
-};
+window.openLoginFromStatusResult = function(){ showView('login'); };
 
 window.resetDirectoryFilters = function(){ $('dirSearchInput').value = ''; $('dirBloodFilter').value = ''; renderMemberDirectory(); };
 window.renderMemberDirectory = function(){
@@ -2015,7 +1962,6 @@ function buildMemberIdCardPairHTML(m){
 
   return `
     <div class="id-card-pair">
-      <!-- FRONT SIDE -->
       <div class="member-id-card">
         <div class="id-card-top">
           <div style="display:flex;gap:8px;align-items:center">
@@ -2046,7 +1992,6 @@ function buildMemberIdCardPairHTML(m){
         </div>
       </div>
 
-      <!-- BACK SIDE (ADDRESS & VALIDATION) -->
       <div class="member-id-card id-card-back">
         <div class="id-card-top">
           <div>
@@ -2148,6 +2093,76 @@ window.openBulkIdCards = async function(){
   $('idCardPreviewArea').scrollIntoView({ behavior: 'smooth' });
 };
 
+function buildMultiPagePDFBytes(pages){
+  const wPt = 242.64, hPt = 153.0;
+  const enc = new TextEncoder();
+  const parts = [];
+  let offset = 0;
+  const offsets = [0];
+  const pushStr = s => { const u = enc.encode(s); parts.push(u); offset += u.length; };
+  const pushBytes = b => { parts.push(b); offset += b.length; };
+
+  pushStr('%PDF-1.4\n');
+  const pageObjNums = [];
+  const xobjEntries = [];
+  const streams = [];
+
+  // Obj 1: Catalog, Obj 2: Pages
+  let nextObj = 3;
+  pages.forEach((p, idx) => {
+    const pageNum = nextObj++;
+    const imgNum = nextObj++;
+    const contentNum = nextObj++;
+    pageObjNums.push(pageNum);
+    xobjEntries.push(`/Im${idx} ${imgNum} 0 R`);
+    const cs = `q ${wPt} 0 0 ${hPt} 0 0 cm /Im${idx} Do Q`;
+    streams.push({ pageNum, imgNum, contentNum, p, cs });
+  });
+
+  offsets[1] = offset; pushStr('1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n');
+  offsets[2] = offset; pushStr(`2 0 obj << /Type /Pages /Kids [${pageObjNums.map(n=>`${n} 0 R`).join(' ')}] /Count ${pageObjNums.length} >> endobj\n`);
+
+  streams.forEach(({ pageNum, imgNum, contentNum, p, cs }) => {
+    offsets[pageNum] = offset;
+    pushStr(`${pageNum} 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 ${wPt} ${hPt}] /Resources << /XObject << /Im${contentNum} ${imgNum} 0 R >> >> /Contents ${contentNum} 0 R >> endobj\n`);
+    offsets[imgNum] = offset;
+    pushStr(`${imgNum} 0 obj << /Type /XObject /Subtype /Image /Width ${p.width} /Height ${p.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.bytes.length} >> stream\n`);
+    pushBytes(p.bytes);
+    pushStr('\nendstream endobj\n');
+    const fixedCs = `q ${wPt} 0 0 ${hPt} 0 0 cm /Im${contentNum} Do Q`;
+    offsets[contentNum] = offset;
+    pushStr(`${contentNum} 0 obj << /Length ${fixedCs.length} >> stream\n${fixedCs}\nendstream endobj\n`);
+  });
+
+  const xrefStart = offset;
+  pushStr(`xref\n0 ${nextObj}\n0000000000 65535 f \n`);
+  for(let i=1;i<nextObj;i++) pushStr(String(offsets[i]).padStart(10,'0') + ' 00000 n \n');
+  pushStr(`trailer << /Size ${nextObj} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+  return new Blob(parts, { type: 'application/pdf' });
+}
+
+window.downloadBulkIdCardsZIP = async function(){
+  if(!current || current.role !== 'admin') return alert('Admin login required');
+  const approved = db.members.filter(m => m.role !== 'admin' && (m.status || 'approved') === 'approved');
+  if(!approved.length) return alert('No approved members found.');
+  const pages = [];
+  for(const m of approved){
+    if(!m.memberId) m.memberId = generateUniqueMemberId();
+    ensureMemberValidityFields(m);
+    const canvas = await renderIdCardToCanvas(m);
+    const b64 = canvas.toDataURL('image/jpeg', 0.9).split(',')[1];
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    pages.push({ width: canvas.width, height: canvas.height, bytes });
+  }
+  await save();
+  const pdfBlob = buildMultiPagePDFBytes(pages);
+  const url = URL.createObjectURL(pdfBlob);
+  const a = document.createElement('a'); a.href = url; a.download = `bulk-id-cards-${new Date().toISOString().slice(0,10)}.pdf`; a.click();
+  URL.revokeObjectURL(url);
+};
+
 window.printSeparate = function(mode){
   document.body.classList.remove('print-mode-idcard', 'print-mode-letter');
   if(mode === 'idcard') document.body.classList.add('print-mode-idcard');
@@ -2211,36 +2226,11 @@ window.downloadIdCardPDF = async function(){
   const m = activeIdCardMember || db.members.find(x => x.role !== 'admin' && (x.status || 'approved') === 'approved');
   if(!m) return alert('No member selected');
   const canvas = await renderIdCardToCanvas(m);
-  const jpgUrl = canvas.toDataURL('image/jpeg', 0.92);
-  const b64 = jpgUrl.split(',')[1];
+  const b64 = canvas.toDataURL('image/jpeg', 0.92).split(',')[1];
   const bin = atob(b64);
-  const len = bin.length;
-  const imgBytes = new Uint8Array(len);
-  for(let i=0;i<len;i++) imgBytes[i] = bin.charCodeAt(i);
-
-  const wPt = 242.64, hPt = 153.0;
-  const enc = new TextEncoder();
-  const parts = [];
-  let offset = 0;
-  const offsets = [0];
-  const pushStr = s => { const u = enc.encode(s); parts.push(u); offset += u.length; };
-  const pushBytes = b => { parts.push(b); offset += b.length; };
-
-  pushStr('%PDF-1.4\n');
-  offsets[1] = offset; pushStr('1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n');
-  offsets[2] = offset; pushStr('2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n');
-  offsets[3] = offset; pushStr(`3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 ${wPt} ${hPt}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >> endobj\n`);
-  offsets[4] = offset; pushStr(`4 0 obj << /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${len} >> stream\n`);
-  pushBytes(imgBytes);
-  pushStr('\nendstream endobj\n');
-  const contentStream = `q ${wPt} 0 0 ${hPt} 0 0 cm /Im0 Do Q`;
-  offsets[5] = offset; pushStr(`5 0 obj << /Length ${contentStream.length} >> stream\n${contentStream}\nendstream endobj\n`);
-  const xrefStart = offset;
-  pushStr(`xref\n0 6\n0000000000 65535 f \n`);
-  for(let i=1;i<=5;i++) pushStr(String(offsets[i]).padStart(10,'0') + ' 00000 n \n');
-  pushStr(`trailer << /Size 6 /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
-
-  const pdfBlob = new Blob(parts, { type: 'application/pdf' });
+  const imgBytes = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) imgBytes[i] = bin.charCodeAt(i);
+  const pdfBlob = buildMultiPagePDFBytes([{ width: canvas.width, height: canvas.height, bytes: imgBytes }]);
   const url = URL.createObjectURL(pdfBlob);
   const a = document.createElement('a'); a.href = url; a.download = `${m.memberId || 'member'}-ID-Card.pdf`; a.click();
   URL.revokeObjectURL(url);
@@ -2511,7 +2501,6 @@ window.login = async function(e){
   current = m;
   generateLoginCaptcha();
   $('authBtn').style.display = 'none'; $('logoutBtn').style.display = 'inline-block';
-  e.target.reset();
   render();
   if(m.role === 'admin' || m.userType === 'admin') window.showView('admin');
   else {
