@@ -440,8 +440,14 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:13px;border-t
         <div class="digital-loc-card">
           <div id="publicAddressBlock" style="font-size:14px"></div>
           <div id="locationDetailChips" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+            <button type="button" class="secondary" style="padding:5px 10px;font-size:12px" onclick="setMapLocationPreset('বাগিচা সবুজ সংঘ, Japhali, West Bengal 721137')">📍 বাগিচা সবুজ সংঘ (721137)</button>
+            <button type="button" class="secondary" style="padding:5px 10px;font-size:12px" onclick="setMapLocationPreset('Bagicha Kumar Chak, Japhali, West Bengal 721137')">📌 Bagicha Kumar Chak</button>
+            <button type="button" class="secondary" style="padding:5px 10px;font-size:12px" onclick="setMapLocationPreset('Bagicha Parultala Bazar, Japhali, West Bengal 721137')">🛒 Bagicha Parultala Bazar</button>
+            <a id="directMapOpenLink" class="button-link secondary" style="padding:5px 10px;font-size:12px" href="https://maps.google.com/?q=Bagicha+Sabuj+Sangha,+Japhali,+West+Bengal+721137" target="_blank" rel="noopener">🗺️ Open in Google Maps</a>
+          </div>
           <div class="map-box">
-            <iframe id="mapIframe" src="https://maps.google.com/maps?q=Bagicha,Purba%20Medinipur,West%20Bengal&z=13&output=embed" loading="lazy"></iframe>
+            <iframe id="mapIframe" src="https://www.google.com/maps?q=Bagicha+Sabuj+Sangha,+Japhali,+West+Bengal+721137&output=embed" referrerpolicy="no-referrer-when-downgrade" loading="lazy"></iframe>
           </div>
           <div id="mapSocialSection" class="map-social-grid"></div>
         </div>
@@ -1218,35 +1224,123 @@ function makePortraitSVG(initials, bg1, bg2){
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 
-/* AUTOMATIC WEB PORTRAIT RESOLVER FOR MONISHI / GREAT MINDS */
-function resolveWebPortrait(name, existingPhoto){
-  if(existingPhoto && !existingPhoto.startsWith('data:image/svg+xml')) return existingPhoto;
+/* AUTOMATIC WEB PORTRAIT RESOLVER + LIVE WIKIPEDIA/COMMONS WEB FETCH FOR GREAT MINDS */
+const WEB_PORTRAIT_CACHE = {};
+
+function getFallbackWebPortraitUrl(name){
   const n = String(name || '').toLowerCase();
   if(n.includes('বিবেকানন্দ') || n.includes('vivekananda')){
-    return 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Swami_Vivekananda-1893-09-signed.jpg/240px-Swami_Vivekananda-1893-09-signed.jpg';
+    return 'https://commons.wikimedia.org/wiki/Special:FilePath/Swami_Vivekananda-1893-09-signed.jpg?width=240';
   }
   if(n.includes('রবীন্দ্রনাথ') || n.includes('rabindranath') || n.includes('tagore')){
-    return 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Rabindranath_Tagore_unknown_location.jpg/240px-Rabindranath_Tagore_unknown_location.jpg';
+    return 'https://commons.wikimedia.org/wiki/Special:FilePath/Rabindranath_Tagore_unknown_location.jpg?width=240';
   }
   if(n.includes('সুভাষ') || n.includes('নেতাজি') || n.includes('subhas') || n.includes('bose')){
-    return 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Subhas_Chandra_Bose_NRB.jpg/240px-Subhas_Chandra_Bose_NRB.jpg';
+    return 'https://commons.wikimedia.org/wiki/Special:FilePath/Subhas_Chandra_Bose_NRB.jpg?width=240';
   }
   if(n.includes('বিদ্যাসাগর') || n.includes('vidyasagar')){
-    return 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Ishwar_Chandra_Vidyasagar.jpg/240px-Ishwar_Chandra_Vidyasagar.jpg';
+    return 'https://commons.wikimedia.org/wiki/Special:FilePath/Ishwar_Chandra_Vidyasagar.jpg?width=240';
   }
   if(n.includes('নজরুল') || n.includes('nazrul')){
-    return 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Kazi_Nazrul_Islam.jpg/240px-Kazi_Nazrul_Islam.jpg';
+    return 'https://commons.wikimedia.org/wiki/Special:FilePath/Kazi_Nazrul_Islam.jpg?width=240';
   }
-  if(n.includes('গান্ধী') || n.includes('gandhi')){
-    return 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Mahatma-Gandhi%2C_studio%2C_1931.jpg/240px-Mahatma-Gandhi%2C_studio%2C_1931.jpg';
+  if(n.includes('রামমোহন') || n.includes('ram mohan') || n.includes('rammohan')){
+    return 'https://commons.wikimedia.org/wiki/Special:FilePath/Raja_Ram_Mohan_Roy.jpg?width=240';
+  }
+  if(n.includes('রোকেয়া') || n.includes('rokeya')){
+    return 'https://commons.wikimedia.org/wiki/Special:FilePath/Begum_Rokeya_1930.jpg?width=240';
+  }
+  if(n.includes('প্রফুল্ল') || n.includes('prafulla') || n.includes('ray')){
+    return 'https://commons.wikimedia.org/wiki/Special:FilePath/Prafulla_Chandra_Ray.jpg?width=240';
+  }
+  if(n.includes('নিবেদিতা') || n.includes('nivedita')){
+    return 'https://commons.wikimedia.org/wiki/Special:FilePath/Sister_Nivedita.jpg?width=240';
   }
   if(n.includes('আম্বেদকর') || n.includes('ambedkar')){
-    return 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Dr._Bhimrao_Ambedkar.jpg/240px-Dr._Bhimrao_Ambedkar.jpg';
+    return 'https://commons.wikimedia.org/wiki/Special:FilePath/Dr._Bhimrao_Ambedkar.jpg?width=240';
   }
   if(n.includes('কালাম') || n.includes('kalam')){
-    return 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/A._P._J._Abdul_Kalam.jpg/240px-A._P._J._Abdul_Kalam.jpg';
+    return 'https://commons.wikimedia.org/wiki/Special:FilePath/A._P._J._Abdul_Kalam.jpg?width=240';
   }
-  return existingPhoto || makePortraitSVG((name || 'ম').slice(0,2), '#1f7a4c', '#52b788');
+  return '';
+}
+
+function resolveWebPortrait(name, existingPhoto){
+  const key = String(name || '').trim();
+  if(key && WEB_PORTRAIT_CACHE[key]) return WEB_PORTRAIT_CACHE[key];
+  if(existingPhoto && !existingPhoto.startsWith('data:image/svg+xml')) return existingPhoto;
+  const webUrl = getFallbackWebPortraitUrl(key);
+  if(webUrl) return webUrl;
+  return makePortraitSVG((key || 'ম').slice(0,2), '#1f7a4c', '#52b788');
+}
+
+async function fetchGreatMindPortraitFromWeb(name){
+  const cleanName = String(name || '').trim();
+  if(!cleanName) return '';
+  if(WEB_PORTRAIT_CACHE[cleanName]) return WEB_PORTRAIT_CACHE[cleanName];
+
+  const fallback = getFallbackWebPortraitUrl(cleanName);
+
+  const endpoints = [
+    `https://bn.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cleanName)}`,
+    `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cleanName)}`
+  ];
+
+  for(const url of endpoints){
+    try {
+      const resp = await fetch(url);
+      if(!resp.ok) continue;
+      const data = await resp.json();
+      const thumb = data?.thumbnail?.source || data?.originalimage?.source || '';
+      if(thumb){
+        WEB_PORTRAIT_CACHE[cleanName] = thumb;
+        return thumb;
+      }
+    } catch {}
+  }
+
+  if(fallback){
+    WEB_PORTRAIT_CACHE[cleanName] = fallback;
+    return fallback;
+  }
+
+  // Commons file search fallback for any custom Great Mind name
+  try {
+    const qUrl = `https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&srlimit=1&format=json&origin=*&srsearch=${encodeURIComponent(cleanName)}`;
+    const qResp = await fetch(qUrl);
+    if(qResp.ok){
+      const qData = await qResp.json();
+      const title = qData?.query?.search?.[0]?.title || '';
+      if(title){
+        const imgUrl = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(title.replace(/^File:/i,''))}?width=240`;
+        WEB_PORTRAIT_CACHE[cleanName] = imgUrl;
+        return imgUrl;
+      }
+    }
+  } catch {}
+
+  return '';
+}
+
+async function hydrateAllTributePortraitsFromWeb(){
+  if(!Array.isArray(db.tributes) || !db.tributes.length) return;
+  let updatedAny = false;
+  for(const t of db.tributes){
+    const hasCustomUploaded = t.photo && t.photo.startsWith('data:image/') && !t.photo.startsWith('data:image/svg+xml');
+    if(hasCustomUploaded) continue;
+    const fetched = await fetchGreatMindPortraitFromWeb(t.name);
+    if(fetched && t.photo !== fetched){
+      t.photo = fetched;
+      updatedAny = true;
+    }
+  }
+  if(updatedAny){
+    localStorage.setItem(DBKEY, JSON.stringify(db));
+    render();
+
+// Fetch Great Minds portraits live from Wikipedia/Wikimedia web API in background
+setTimeout(() => { hydrateAllTributePortraitsFromWeb(); }, 200);
+  }
 }
 
 /* DETERMINISTIC QR MATRIX DATA URL */
@@ -1315,11 +1409,17 @@ function ensureMemberValidityFields(m){
 }
 
 const DEFAULT_TRIBUTES = [
-  { id: 1, name: "স্বামী বিবেকানন্দ", quote: "উঠো, জাগো এবং লক্ষ্য না পৌঁছানো পর্যন্ত থেমো না।", photo: resolveWebPortrait("স্বামী বিবেকানন্দ", "") },
-  { id: 2, name: "রবীন্দ্রনাথ ঠাকুর", quote: "চিত্ত যেথা ভয়শূন্য, উচ্চ যেথা শির।", photo: resolveWebPortrait("রবীন্দ্রনাথ ঠাকুর", "") },
+  { id: 1, name: "স্বামী বিবেকানন্দ", quote: "জীবে প্রেম করে যেই জন, সেই জন সেবিছে ঈশ্বর।", photo: resolveWebPortrait("স্বামী বিবেকানন্দ", "") },
+  { id: 2, name: "রবীন্দ্রনাথ ঠাকুর", quote: "আমরা সবাই রাজা আমাদের এই রাজার রাজত্বে।", photo: resolveWebPortrait("রবীন্দ্রনাথ ঠাকুর", "") },
   { id: 3, name: "নেতাজি সুভাষচন্দ্র বসু", quote: "তোমরা আমাকে রক্ত দাও, আমি তোমাদের স্বাধীনতা দেব।", photo: resolveWebPortrait("নেতাজি সুভাষচন্দ্র বসু", "") },
   { id: 4, name: "ঈশ্বরচন্দ্র বিদ্যাসাগর", quote: "বিদ্যা মানুষের প্রকৃত অলংকার ও মনুষ্যত্বের ভিত্তি।", photo: resolveWebPortrait("ঈশ্বরচন্দ্র বিদ্যাসাগর", "") },
-  { id: 5, name: "কাজী নজরুল ইসলাম", quote: "গাহি সাম্যের গান—মানুষের চেয়ে বড় কিছু নাই, নহে কিছু মহীয়ান।", photo: resolveWebPortrait("কাজী নজরুল ইসলাম", "") }
+  { id: 5, name: "কাজী নজরুল ইসলাম", quote: "গাহি সাম্যের গান—মানুষের চেয়ে বড় কিছু নাই, নহে কিছু মহীয়ান।", photo: resolveWebPortrait("কাজী নজরুল ইসলাম", "") },
+  { id: 6, name: "রাজা রামমোহন রায়", quote: "সত্যের অন্বেষণ ও মানবকল্যাণই প্রকৃত ধর্ম।", photo: resolveWebPortrait("রাজা রামমোহন রায়", "") },
+  { id: 7, name: "বেগম রোকেয়া", quote: "নারী ও পুরুষ সমাজের দুই চোখ; এক চোখ বন্ধ রেখে সমাজ এগোতে পারে না।", photo: resolveWebPortrait("বেগম রোকেয়া", "") },
+  { id: 8, name: "আচার্য প্রফুল্লচন্দ্র রায়", quote: "বিজ্ঞান ও সেবার মনোভাব নিয়ে দেশ গঠনে এগিয়ে আসতে হবে।", photo: resolveWebPortrait("আচার্য প্রফুল্লচন্দ্র রায়", "") },
+  { id: 9, name: "ভগিনী নিবেদিতা", quote: "সেবাই পরম ধর্ম এবং মানবতার প্রকৃত পরিচয়।", photo: resolveWebPortrait("ভগিনী নিবেদিতা", "") },
+  { id: 10, name: "ড. বি. আর. আম্বেদকর", quote: "শিক্ষিত হও, সংগঠিত হও এবং সংগ্রাম করো।", photo: resolveWebPortrait("ড. বি. আর. আম্বেদকর", "") },
+  { id: 11, name: "ড. এ. পি. জে. আব্দুল কালাম", quote: "স্বপ্ন সেটা নয় যা তুমি ঘুমিয়ে দেখো, স্বপ্ন সেটাই যা তোমাকে ঘুমাতে দেয় না।", photo: resolveWebPortrait("ড. এ. পি. জে. আব্দুল কালাম", "") }
 ];
 
 /* COMPLETE ALL 23 WEST BENGAL DISTRICTS + OTHER STATES MASTER WORKSHEET */
@@ -1543,7 +1643,11 @@ function normalizeDB(data){
   data.deletedLogs = Array.isArray(data.deletedLogs) ? data.deletedLogs : [];
   data.customPages = Array.isArray(data.customPages) ? data.customPages : [];
   data.constDoc = data.constDoc || null;
-  data.tributes = Array.isArray(data.tributes) && data.tributes.length ? data.tributes : DEFAULT_TRIBUTES.map(t=>({...t}));
+  if(!Array.isArray(data.tributes) || !data.tributes.length){
+    data.tributes = DEFAULT_TRIBUTES.map(t=>({...t}));
+  } else if(data.tributes.length <= 5 && data.tributes[0] && String(data.tributes[0].quote||'').includes('উঠো, জাগো')){
+    data.tributes = DEFAULT_TRIBUTES.map(t=>({...t}));
+  }
   data.tributes.forEach(t => { t.photo = resolveWebPortrait(t.name, t.photo); });
   ['notices','events','photos','videos','messages','reviews'].forEach(k => data[k] = Array.isArray(data[k]) ? data[k] : []);
   return data;
@@ -3347,12 +3451,15 @@ window.resetTributeForm = function(){
   if($('tribPhotoFile')) $('tribPhotoFile').value = '';
   tribPhotoData = null; $('tribPhotoPreviewBox').style.display = 'none';
 };
-window.saveTributeItem = function(e){
+window.saveTributeItem = async function(e){
   e.preventDefault();
   const editId = Number($('tribEditId').value || 0);
   const name = $('tribName').value.trim(), quote = $('tribQuote').value.trim();
   const urlVal = ($('tribPhotoUrl')?.value || '').trim();
-  const photo = resolveWebPortrait(name, tribPhotoData || urlVal || '');
+  let photo = tribPhotoData || urlVal || '';
+  if(!photo){
+    photo = (await fetchGreatMindPortraitFromWeb(name)) || resolveWebPortrait(name, '');
+  }
   if(editId){
     const t = db.tributes.find(x=>x.id===editId);
     if(t){ t.name = name; t.quote = quote; t.photo = photo; }
@@ -3978,8 +4085,16 @@ function render(){
       <span class="meta-chip">📮 PIN: ${esc(db.club.pinCode||'721425')}</span>
     `;
   }
-  const mapQuery = encodeURIComponent(`${db.club.address || 'Bagicha, Purba Medinipur, West Bengal'} ${db.club.pinCode || ''}`);
-  if($('mapIframe')) $('mapIframe').src = `https://maps.google.com/maps?q=${mapQuery}&z=13&output=embed`;
+  window.setMapLocationPreset = function(customQuery){
+  const qStr = String(customQuery || '').trim();
+  const enc = encodeURIComponent(qStr);
+  if($('mapIframe')) $('mapIframe').src = `https://www.google.com/maps?q=${enc}&output=embed`;
+  if($('directMapOpenLink')) $('directMapOpenLink').href = `https://www.google.com/maps/search/?api=1&query=${enc}`;
+};
+  const defaultMapQ = 'Bagicha Sabuj Sangha, Japhali, West Bengal 721137';
+  const encDefaultQ = encodeURIComponent(defaultMapQ);
+  if($('mapIframe')) $('mapIframe').src = `https://www.google.com/maps?q=${encDefaultQ}&output=embed`;
+  if($('directMapOpenLink')) $('directMapOpenLink').href = `https://www.google.com/maps/search/?api=1&query=${encDefaultQ}`;
 
   const soc = db.club.social || {};
   const topSocialArr = [
